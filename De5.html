@@ -1,0 +1,2631 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề Ôn Tập Kiểm Tra Học Kỳ 1 - Toán 12 (Đề số 5)</title>
+  <!-- KaTeX CDN for crisp LaTeX rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --warning-border: #fcd34d;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: calc(18px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* Đồng bộ kích thước công thức toán học KaTeX lớn, rõ nét */
+    .katex {
+      font-size: 1.26em !important;
+      line-height: 1.35;
+    }
+    .katex-display {
+      margin: 0.75em 0 !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.25em 0;
+    }
+    .katex-display > .katex {
+      font-size: 1.32em !important;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= COVER / START SCREEN ================= */
+    .cover-wrapper {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+
+    .cover-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2.25rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1.75rem;
+    }
+
+    .cover-hero::after {
+      content: "∑ ∫ ∞ Δ";
+      position: absolute;
+      right: 1.5rem;
+      bottom: -0.6rem;
+      font-size: 5.5rem;
+      font-weight: 800;
+      opacity: 0.08;
+      letter-spacing: 0.5rem;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.1rem;
+    }
+
+    .cover-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+    }
+
+    .cover-subtitle {
+      font-size: 1.15rem;
+      color: #dbeafe;
+      font-weight: 500;
+      max-width: 780px;
+    }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    .info-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .info-box {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+    }
+
+    .info-box-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.25rem;
+    }
+
+    .info-box-value {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .structure-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .structure-item {
+      background: var(--primary-soft);
+      border-left: 5px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 0.9rem 1.1rem;
+      font-size: 1.02rem;
+    }
+
+    .structure-item strong {
+      display: block;
+      font-size: 1.08rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .topics-box {
+      margin-top: 1.25rem;
+      background: #f8fafc;
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      font-size: 1rem;
+    }
+
+    .topics-box strong {
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    .topics-box ul {
+      padding-left: 1.3rem;
+      color: var(--text-secondary);
+    }
+
+    .topics-box li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* Form inputs on Cover */
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.45rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.85rem 1.1rem;
+      font-size: 1.1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.16);
+    }
+
+    .form-error {
+      color: var(--danger);
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-top: 0.4rem;
+      display: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 700;
+      padding: 0.85rem 1.45rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
+    }
+    .btn-success:hover {
+      background: #166534;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-warning-outline {
+      background: #ffffff;
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+    .btn-warning-outline:hover,
+    .btn-warning-outline.flagged {
+      background: var(--warning-bg);
+      border-color: #d97706;
+      color: #92400e;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+    .btn-danger:hover {
+      background: #991b1b;
+    }
+
+    .btn-lg {
+      width: 100%;
+      padding: 1.05rem 1.5rem;
+      font-size: 1.2rem;
+    }
+
+    /* ================= EXAM HEADER ================= */
+    .exam-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.85rem 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+    }
+
+    .exam-header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .header-exam-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .header-student-info {
+      font-size: 0.98rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .font-controls {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 0.2rem;
+      gap: 0.2rem;
+    }
+
+    .font-btn {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .font-btn:hover,
+    .font-btn.active {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      padding: 0.5rem 1.05rem;
+      border-radius: var(--radius-sm);
+      font-size: 1.3rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      min-width: 140px;
+      justify-content: center;
+    }
+
+    .timer-box.warning {
+      background: #b45309;
+      border-color: #fde68a;
+      color: #ffffff;
+    }
+
+    .timer-box.danger {
+      background: #dc2626;
+      border-color: #fecaca;
+      color: #ffffff;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* ================= EXAM LAYOUT ================= */
+    .exam-layout {
+      max-width: 1380px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 2rem 2.2rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--border-light);
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.38rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .badge-part {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .badge-topic {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .badge-score {
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .question-number-heading {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.65rem;
+    }
+
+    .question-prompt {
+      font-size: 1.22rem;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Data table inside question (Phần II - Câu 4) */
+    .math-table-wrap {
+      overflow-x: auto;
+      margin: 1.15rem 0;
+    }
+
+    .math-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1.1rem;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    .math-table th,
+    .math-table td {
+      border: 2px solid #94a3b8;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .math-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    /* Part I: MCQ Options */
+    .mcq-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.95rem;
+    }
+
+    .mcq-option {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.05rem 1.25rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+      font-size: 1.15rem;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .mcq-option:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .mcq-option.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .mcq-option.selected .option-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-text {
+      flex: 1;
+      font-size: 1.16rem;
+    }
+
+    /* Part II: True / False */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+
+    .tf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+    }
+
+    .tf-statement {
+      flex: 1;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+
+    .tf-label {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-right: 0.45rem;
+      font-size: 1.18rem;
+    }
+
+    .tf-buttons {
+      display: flex;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .tf-btn {
+      min-width: 96px;
+      padding: 0.72rem 1.15rem;
+      font-size: 1.08rem;
+      font-weight: 800;
+      font-family: inherit;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tf-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .tf-btn.selected-true {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(21, 128, 61, 0.28);
+    }
+
+    .tf-btn.selected-false {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(185, 28, 28, 0.28);
+    }
+
+    /* Part III: Short Answer */
+    .sa-box {
+      background: var(--primary-soft);
+      border: 2px solid var(--primary-light);
+      border-radius: var(--radius-md);
+      padding: 1.4rem 1.5rem;
+    }
+
+    .sa-label {
+      display: block;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.7rem;
+    }
+
+    .sa-input {
+      width: 100%;
+      max-width: 420px;
+      padding: 0.95rem 1.25rem;
+      font-size: 1.55rem;
+      font-weight: 800;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 2.5px solid var(--primary);
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.03em;
+    }
+
+    .sa-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.2);
+    }
+
+    .sa-hint {
+      margin-top: 0.65rem;
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+    }
+
+    /* Question footer nav */
+    .question-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 2px solid var(--border-light);
+    }
+
+    /* ================= QUESTION PALETTE SIDEBAR ================= */
+    .palette-card {
+      position: sticky;
+      top: 5.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .palette-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .palette-progress {
+      font-size: 1rem;
+      font-weight: 800;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .palette-section {
+      margin-bottom: 1.15rem;
+    }
+
+    .palette-section-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin-bottom: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.55rem;
+    }
+
+    .palette-btn {
+      height: 2.85rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 1.08rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .palette-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .palette-btn.answered {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .palette-btn.partial {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0369a1;
+    }
+
+    .palette-btn.flagged {
+      background: var(--warning-bg);
+      border-color: #d97706;
+      color: #92400e;
+    }
+
+    .palette-btn.flagged::after {
+      content: "★";
+      position: absolute;
+      top: -6px;
+      right: -4px;
+      font-size: 0.78rem;
+      color: #d97706;
+      background: #ffffff;
+      border-radius: 50%;
+      line-height: 1;
+      padding: 1px;
+    }
+
+    .palette-btn.current {
+      background: var(--primary) !important;
+      border-color: var(--primary-dark) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.28);
+    }
+
+    .palette-legend {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+      margin: 1rem 0 1.25rem;
+      padding-top: 0.9rem;
+      border-top: 1.5px solid var(--border-light);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .legend-dot {
+      width: 1.1rem;
+      height: 1.1rem;
+      border-radius: 4px;
+      flex-shrink: 0;
+      border: 2px solid transparent;
+    }
+
+    .dot-current { background: var(--primary); border-color: var(--primary-dark); }
+    .dot-answered { background: var(--success-bg); border-color: var(--success); }
+    .dot-unanswered { background: #ffffff; border-color: var(--border); }
+    .dot-flagged { background: var(--warning-bg); border-color: #d97706; }
+
+    /* ================= MODAL ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 100;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 560px;
+      width: 100%;
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.85rem;
+    }
+
+    .modal-body {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      line-height: 1.65;
+    }
+
+    .modal-warning-list {
+      background: var(--warning-bg);
+      border: 1.5px solid var(--warning-border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1.1rem;
+      margin-top: 0.85rem;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.85rem;
+    }
+
+    /* ================= RESULT & REVIEW SCREEN ================= */
+    .result-wrapper {
+      max-width: 1120px;
+      margin: 1.75rem auto 3.5rem;
+      padding: 0 1.25rem;
+    }
+
+    .result-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 2rem 2.25rem;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .result-student-block h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 0.55rem;
+    }
+
+    .result-student-meta {
+      font-size: 1.08rem;
+      color: #dbeafe;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+    }
+
+    .total-score-box {
+      background: rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.85rem;
+      text-align: center;
+      min-width: 210px;
+    }
+
+    .total-score-label {
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #bfdbfe;
+    }
+
+    .total-score-value {
+      font-size: 3.1rem;
+      font-weight: 900;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .total-score-sub {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .summary-card {
+      background: #ffffff;
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-card-label {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .summary-card-value {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    .summary-card-detail {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+      font-weight: 600;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .filter-pill {
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Review Cards */
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .review-item {
+      background: #ffffff;
+      border: 2px solid var(--border-light);
+      border-left-width: 7px;
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1.75rem;
+      box-shadow: var(--shadow-sm);
+      break-inside: avoid;
+    }
+
+    .review-item.correct { border-left-color: var(--success); }
+    .review-item.partial { border-left-color: #d97706; }
+    .review-item.wrong   { border-left-color: var(--danger); }
+
+    .review-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .review-status {
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .status-correct { background: var(--success-bg); color: var(--success); }
+    .status-partial { background: var(--warning-bg); color: var(--warning); }
+    .status-wrong   { background: var(--danger-bg); color: var(--danger); }
+
+    .review-prompt {
+      font-size: 1.16rem;
+      margin-bottom: 1rem;
+      line-height: 1.7;
+    }
+
+    .review-answer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .review-answer-box {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1.05rem;
+      font-size: 1.06rem;
+    }
+
+    .review-tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .review-tf-table th,
+    .review-tf-table td {
+      border: 1.5px solid var(--border);
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+    }
+
+    .review-tf-table th {
+      background: var(--bg-subtle);
+      font-weight: 800;
+    }
+
+    .review-explanation {
+      background: #f0f9ff;
+      border: 1.5px solid #bae6fd;
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      font-size: 1.08rem;
+      color: #0c4a6e;
+      line-height: 1.7;
+    }
+
+    .review-explanation strong {
+      color: #0369a1;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1024px) {
+      .cover-grid { grid-template-columns: 1fr; }
+      .exam-layout { grid-template-columns: 1fr; }
+      .palette-card { position: static; }
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      html { font-size: calc(16.5px * var(--font-scale)); }
+      .cover-hero { padding: 1.75rem 1.35rem; }
+      .cover-title { font-size: 1.65rem; }
+      .question-card { padding: 1.35rem 1.2rem; }
+      .tf-row { flex-direction: column; align-items: stretch; }
+      .tf-buttons { justify-content: flex-end; }
+      .info-cards { grid-template-columns: 1fr; }
+      .summary-grid { grid-template-columns: 1fr; }
+      .review-answer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ================= PRINT / PDF ================= */
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .result-wrapper { margin: 0; padding: 0; max-width: 100%; }
+      .result-banner {
+        background: #1e3a8a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .review-item {
+        box-shadow: none;
+        border: 1.5px solid #94a3b8;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. TRANG BÌA / BẢNG ĐIỀU KHIỂN ==================== -->
+  <section id="cover-screen" class="cover-wrapper">
+    <div class="cover-hero">
+      <div class="hero-badge">📘 CHƯƠNG TRÌNH GDPT 2018 • CHUẨN CÔNG VĂN 7991/BGDĐT</div>
+      <h1 class="cover-title">ĐỀ ÔN TẬP KIỂM TRA HỌC KỲ 1 – TOÁN 12 (ĐỀ SỐ 5)</h1>
+      <p class="cover-subtitle">
+        Hệ thống kiểm tra trực tuyến tích hợp công thức Toán học chuẩn LaTeX, tự động tính điểm theo cấu trúc Bộ GD&amp;ĐT và xuất báo cáo PDF chi tiết.
+      </p>
+    </div>
+
+    <div class="cover-grid">
+      <!-- Thông tin cấu trúc đề -->
+      <div class="card">
+        <h2 class="card-title">📋 Thông Tin &amp; Cấu Trúc Đề Thi</h2>
+        <div class="info-cards">
+          <div class="info-box">
+            <div class="info-box-label">Thời gian làm bài</div>
+            <div class="info-box-value">⏱ 90 phút</div>
+          </div>
+          <div class="info-box">
+            <div class="info-box-label">Tổng số câu &amp; Thang điểm</div>
+            <div class="info-box-value">📝 22 câu • 10,0 điểm</div>
+          </div>
+          <div class="info-box">
+            <div class="info-box-label">Đơn vị / Trường</div>
+            <div class="info-box-value">🏫 THPT Ứng Hòa B</div>
+          </div>
+          <div class="info-box">
+            <div class="info-box-label">Giáo viên ra đề</div>
+            <div class="info-box-value">👨‍🏫 Tổ Toán – Tin</div>
+          </div>
+        </div>
+
+        <ul class="structure-list">
+          <li class="structure-item">
+            <strong>Phần I: Trắc nghiệm nhiều phương án lựa chọn (12 câu – 3,0 điểm)</strong>
+            Chọn 01 đáp án đúng nhất (A, B, C hoặc D). Mỗi câu đúng đạt <b>0,25 điểm</b>.
+          </li>
+          <li class="structure-item">
+            <strong>Phần II: Trắc nghiệm Đúng/Sai (4 câu – 4,0 điểm)</strong>
+            Mỗi câu gồm 4 ý a, b, c, d. Điểm lũy tiến: Đúng 1 ý = <b>0,1đ</b>; 2 ý = <b>0,25đ</b>; 3 ý = <b>0,5đ</b>; 4 ý = <b>1,0đ</b>.
+          </li>
+          <li class="structure-item">
+            <strong>Phần III: Trắc nghiệm trả lời ngắn (6 câu – 3,0 điểm)</strong>
+            Nhập đáp số (số nguyên, số thập phân hoặc phân số). Mỗi câu đúng đạt <b>0,5 điểm</b>.
+          </li>
+        </ul>
+
+        <div class="topics-box">
+          <strong>🎯 Chủ đề kiến thức tích hợp:</strong>
+          <ul>
+            <li>Ứng dụng đạo hàm: đơn điệu, cực trị, giá trị lớn nhất – nhỏ nhất, tiệm cận, tiếp tuyến và bài toán thực tế.</li>
+            <li>Vectơ trong không gian, hệ trục tọa độ $Oxyz$; thể tích khối chóp, quan hệ vuông góc; cấp số cộng – nhân.</li>
+            <li>Mẫu số liệu ghép nhóm: khoảng biến thiên, tứ phân vị, phương sai, độ lệch chuẩn; xác suất – quy tắc đếm.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Form thông tin học sinh -->
+      <div class="card">
+        <h2 class="card-title">✍️ Thông Tin Thí Sinh</h2>
+        <form id="start-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="student-name">Họ và tên học sinh <span style="color:var(--danger)">*</span></label>
+            <input type="text" id="student-name" class="form-input" placeholder="Ví dụ: Nguyễn Minh Anh" autocomplete="name" required />
+            <div id="name-error" class="form-error">Vui lòng nhập họ và tên học sinh trước khi làm bài.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="student-class">Lớp <span style="color:var(--danger)">*</span></label>
+            <input type="text" id="student-class" class="form-input" placeholder="Ví dụ: 12A1" required />
+            <div id="class-error" class="form-error">Vui lòng nhập tên lớp.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="student-school">Trường THPT</label>
+            <input type="text" id="student-school" class="form-input" value="THPT Ứng Hòa B" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="teacher-name">Giáo viên ra đề / coi thi</label>
+            <input type="text" id="teacher-name" class="form-input" value="Tổ Toán – Tin" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Cỡ chữ &amp; công thức hiển thị mặc định</label>
+            <div style="display:flex; gap:0.6rem;">
+              <button type="button" class="btn btn-outline scale-preset" data-scale="0.92" style="flex:1; padding:0.6rem;">Vừa</button>
+              <button type="button" class="btn btn-primary scale-preset" data-scale="1" style="flex:1; padding:0.6rem;">Lớn (Chuẩn)</button>
+              <button type="button" class="btn btn-outline scale-preset" data-scale="1.12" style="flex:1; padding:0.6rem;">Rất lớn</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="margin-top:0.5rem;">
+            🚀 Bắt Đầu Làm Bài Thi
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. GIAO DIỆN LÀM BÀI THI ==================== -->
+  <section id="exam-screen" class="hidden">
+    <header class="exam-header no-print">
+      <div class="exam-header-inner">
+        <div class="header-left">
+          <div class="header-exam-title">ĐỀ ÔN TẬP KIỂM TRA HỌC KỲ 1 – TOÁN 12 (ĐỀ SỐ 5)</div>
+          <div class="header-student-info">
+            <span id="hdr-student">Thí sinh: —</span>
+            <span id="hdr-class">Lớp: —</span>
+            <span id="hdr-school">Trường: —</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="font-controls" title="Điều chỉnh đồng bộ cỡ chữ và công thức Toán">
+            <button type="button" class="font-btn" id="btn-font-dec" aria-label="Giảm cỡ chữ">A−</button>
+            <button type="button" class="font-btn active" id="btn-font-reset" aria-label="Cỡ chữ chuẩn lớn">A</button>
+            <button type="button" class="font-btn" id="btn-font-inc" aria-label="Tăng cỡ chữ">A+</button>
+          </div>
+          <div id="timer-box" class="timer-box" aria-live="polite">⏱ <span id="timer-display">90:00</span></div>
+          <button type="button" id="btn-open-submit-top" class="btn btn-success">✔ Nộp Bài</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="exam-layout">
+      <!-- Khu vực hiển thị câu hỏi hiện tại -->
+      <div class="question-card">
+        <div class="question-meta">
+          <div class="meta-badges">
+            <span id="q-badge-part" class="badge badge-part">PHẦN I</span>
+            <span id="q-badge-topic" class="badge badge-topic">Chủ đề</span>
+            <span id="q-badge-score" class="badge badge-score">0,25 điểm</span>
+          </div>
+          <button type="button" id="btn-flag" class="btn btn-warning-outline">
+            🚩 Đánh dấu xem lại
+          </button>
+        </div>
+
+        <div id="q-number-heading" class="question-number-heading">Câu 1</div>
+        <div id="q-prompt" class="question-prompt"></div>
+        <div id="q-interactive-area"></div>
+
+        <div class="question-nav">
+          <button type="button" id="btn-prev" class="btn btn-outline">⬅ Câu trước</button>
+          <span id="q-counter-text" style="font-weight:800; color:var(--text-secondary); font-size:1.05rem;">Câu 1 / 22</span>
+          <button type="button" id="btn-next" class="btn btn-primary">Câu tiếp theo ➡</button>
+        </div>
+      </div>
+
+      <!-- Bảng điều hướng câu hỏi (Question Palette) -->
+      <aside class="palette-card">
+        <div class="palette-title">
+          <span>🗂 Bảng Câu Hỏi</span>
+          <span id="palette-progress" class="palette-progress">0 / 22</span>
+        </div>
+
+        <div class="palette-section">
+          <div class="palette-section-title">Phần I: 4 lựa chọn (Câu 1 – 12)</div>
+          <div id="palette-part1" class="palette-grid"></div>
+        </div>
+
+        <div class="palette-section">
+          <div class="palette-section-title">Phần II: Đúng / Sai (Câu 13 – 16)</div>
+          <div id="palette-part2" class="palette-grid"></div>
+        </div>
+
+        <div class="palette-section">
+          <div class="palette-section-title">Phần III: Trả lời ngắn (Câu 17 – 22)</div>
+          <div id="palette-part3" class="palette-grid"></div>
+        </div>
+
+        <div class="palette-legend">
+          <div class="legend-item"><span class="legend-dot dot-current"></span>Đang làm</div>
+          <div class="legend-item"><span class="legend-dot dot-answered"></span>Đã làm</div>
+          <div class="legend-item"><span class="legend-dot dot-unanswered"></span>Chưa làm</div>
+          <div class="legend-item"><span class="legend-dot dot-flagged"></span>Xem lại</div>
+        </div>
+
+        <button type="button" id="btn-open-submit-side" class="btn btn-success btn-lg">
+          📤 Nộp Bài Thi
+        </button>
+      </aside>
+    </main>
+  </section>
+
+  <!-- ==================== 3. MÀN HÌNH KẾT QUẢ & XEM LẠI ==================== -->
+  <section id="result-screen" class="result-wrapper hidden">
+    <div class="result-banner">
+      <div class="result-student-block">
+        <h1>📊 KẾT QUẢ ĐỀ ÔN TẬP HỌC KỲ 1 – TOÁN 12 (ĐỀ SỐ 5)</h1>
+        <div class="result-student-meta">
+          <span id="res-student">Học sinh: —</span>
+          <span id="res-class">Lớp: —</span>
+          <span id="res-school">Trường: —</span>
+          <span id="res-teacher">GV: —</span>
+          <span id="res-time">Thời gian làm bài: —</span>
+        </div>
+      </div>
+      <div class="total-score-box">
+        <div class="total-score-label">Tổng Điểm</div>
+        <div id="res-total-score" class="total-score-value">0,00</div>
+        <div id="res-rank" class="total-score-sub">/ 10,0 điểm</div>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-card-label">PHẦN I (4 lựa chọn)</div>
+        <div id="res-p1-score" class="summary-card-value">0,00 / 3,0</div>
+        <div id="res-p1-detail" class="summary-card-detail">Đúng 0 / 12 câu</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-label">PHẦN II (Đúng / Sai)</div>
+        <div id="res-p2-score" class="summary-card-value">0,00 / 4,0</div>
+        <div id="res-p2-detail" class="summary-card-detail">Đúng 0 / 16 ý</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-label">PHẦN III (Trả lời ngắn)</div>
+        <div id="res-p3-score" class="summary-card-value">0,00 / 3,0</div>
+        <div id="res-p3-detail" class="summary-card-detail">Đúng 0 / 6 câu</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-label">THỜI GIAN HOÀN THÀNH</div>
+        <div id="res-duration" class="summary-card-value">00:00</div>
+        <div id="res-submit-mode" class="summary-card-detail">Nộp chủ động</div>
+      </div>
+    </div>
+
+    <div class="result-actions no-print">
+      <div class="filter-pills">
+        <button type="button" class="filter-pill active" data-filter="all">Tất cả (22 câu)</button>
+        <button type="button" class="filter-pill" data-filter="wrong">Câu chưa trọn điểm</button>
+        <button type="button" class="filter-pill" data-filter="correct">Câu đạt điểm tối đa</button>
+      </div>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+        <button type="button" id="btn-print" class="btn btn-primary">🖨 In Kết Quả / Lưu PDF</button>
+        <button type="button" id="btn-retry" class="btn btn-outline">🔄 Làm Lại Đề</button>
+      </div>
+    </div>
+
+    <div id="review-container" class="review-list"></div>
+  </section>
+
+  <!-- ==================== HỘP THOẠI XÁC NHẬN NỘP BÀI ==================== -->
+  <div id="submit-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h3 id="modal-title" class="modal-title">⚠️ Xác Nhận Nộp Bài Thi</h3>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-actions">
+        <button type="button" id="btn-cancel-submit" class="btn btn-outline">Quay lại làm tiếp</button>
+        <button type="button" id="btn-confirm-submit" class="btn btn-success">✔ Xác Nhận Nộp Bài</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       NGÂN HÀNG 22 CÂU HỎI CHUẨN CV 7991/BGDĐT (KÈM ĐÁP ÁN & LỜI GIẢI)
+    ===================================================================== */
+    const EXAM_DURATION_SECONDS = 90 * 60; // 90 phút
+
+    const QUESTIONS = [
+  {
+    "id": 1,
+    "part": 1,
+    "partLabel": "Phần I – Câu 1",
+    "topic": "Tính đơn điệu - Đồ thị",
+    "maxScore": 0.25,
+    "prompt": "Cho đồ thị hàm số $y=f(x)$ có đồ thị như hình vẽ. Hàm số $y=f(x)$ đồng biến trên khoảng nào dưới đây?<svg viewBox=\"0 0 280 200\" style=\"max-width:320px;width:100%;display:block;margin:0.6rem auto;background:#fff;border:1px solid #cbd5e1;border-radius:10px\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"0\" y1=\"83.3\" x2=\"280\" y2=\"83.3\" stroke=\"#334155\"/><line x1=\"140.0\" y1=\"0\" x2=\"140.0\" y2=\"200\" stroke=\"#334155\"/><polyline points=\"14.8,4.2 15.6,12.6 16.3,20.8 17.1,28.7 17.9,36.3 18.7,43.7 19.4,50.9 20.2,57.9 21.0,64.6 21.8,71.0 22.6,77.3 23.3,83.3 24.1,89.2 24.9,94.8 25.7,100.1 26.4,105.3 27.2,110.3 28.0,115.1 28.8,119.7 29.6,124.1 30.3,128.3 31.1,132.3 31.9,136.1 32.7,139.8 33.4,143.3 34.2,146.6 35.0,149.7 35.8,152.7 36.6,155.5 37.3,158.2 38.1,160.6 38.9,163.0 39.7,165.2 40.4,167.2 41.2,169.1 42.0,170.8 42.8,172.5 43.6,173.9 44.3,175.3 45.1,176.5 45.9,177.6 46.7,178.5 47.4,179.4 48.2,180.1 49.0,180.7 49.8,181.2 50.6,181.6 51.3,181.9 52.1,182.0 52.9,182.1 53.7,182.1 54.4,181.9 55.2,181.7 56.0,181.4 56.8,181.0 57.6,180.5 58.3,179.9 59.1,179.3 59.9,178.6 60.7,177.8 61.4,176.9 62.2,175.9 63.0,174.9 63.8,173.8 64.6,172.7 65.3,171.4 66.1,170.2 66.9,168.8 67.7,167.5 68.4,166.0 69.2,164.5 70.0,163.0 70.8,161.4 71.6,159.8 72.3,158.1 73.1,156.4 73.9,154.6 74.7,152.8 75.4,151.0 76.2,149.1 77.0,147.3 77.8,145.3 78.6,143.4 79.3,141.4 80.1,139.5 80.9,137.4 81.7,135.4 82.4,133.4 83.2,131.3 84.0,129.2 84.8,127.1 85.6,125.1 86.3,122.9 87.1,120.8 87.9,118.7 88.7,116.6 89.4,114.5 90.2,112.3 91.0,110.2 91.8,108.1 92.6,106.0 93.3,103.9 94.1,101.8 94.9,99.7 95.7,97.6 96.4,95.5 97.2,93.4 98.0,91.4 98.8,89.3 99.6,87.3 100.3,85.3 101.1,83.3 101.9,81.4 102.7,79.4 103.4,77.5 104.2,75.6 105.0,73.7 105.8,71.9 106.6,70.1 107.3,68.3 108.1,66.5 108.9,64.8 109.7,63.0 110.4,61.4 111.2,59.7 112.0,58.1 112.8,56.5 113.6,55.0 114.3,53.5 115.1,52.0 115.9,50.6 116.7,49.2 117.4,47.8 118.2,46.5 119.0,45.3 119.8,44.0 120.6,42.8 121.3,41.7 122.1,40.6 122.9,39.5 123.7,38.5 124.4,37.5 125.2,36.6 126.0,35.7 126.8,34.8 127.6,34.0 128.3,33.3 129.1,32.6 129.9,31.9 130.7,31.3 131.4,30.8 132.2,30.2 133.0,29.8 133.8,29.4 134.6,29.0 135.3,28.7 136.1,28.4 136.9,28.2 137.7,28.0 138.4,27.9 139.2,27.8 140.0,27.8 140.8,27.8 141.6,27.9 142.3,28.0 143.1,28.2 143.9,28.4 144.7,28.7 145.4,29.0 146.2,29.4 147.0,29.8 147.8,30.2 148.6,30.8 149.3,31.3 150.1,31.9 150.9,32.6 151.7,33.3 152.4,34.0 153.2,34.8 154.0,35.7 154.8,36.6 155.6,37.5 156.3,38.5 157.1,39.5 157.9,40.6 158.7,41.7 159.4,42.8 160.2,44.0 161.0,45.3 161.8,46.5 162.6,47.8 163.3,49.2 164.1,50.6 164.9,52.0 165.7,53.5 166.4,55.0 167.2,56.5 168.0,58.1 168.8,59.7 169.6,61.4 170.3,63.0 171.1,64.8 171.9,66.5 172.7,68.3 173.4,70.1 174.2,71.9 175.0,73.7 175.8,75.6 176.6,77.5 177.3,79.4 178.1,81.4 178.9,83.3 179.7,85.3 180.4,87.3 181.2,89.3 182.0,91.4 182.8,93.4 183.6,95.5 184.3,97.6 185.1,99.7 185.9,101.8 186.7,103.9 187.4,106.0 188.2,108.1 189.0,110.2 189.8,112.3 190.6,114.5 191.3,116.6 192.1,118.7 192.9,120.8 193.7,122.9 194.4,125.1 195.2,127.1 196.0,129.2 196.8,131.3 197.6,133.4 198.3,135.4 199.1,137.4 199.9,139.5 200.7,141.4 201.4,143.4 202.2,145.3 203.0,147.3 203.8,149.1 204.6,151.0 205.3,152.8 206.1,154.6 206.9,156.4 207.7,158.1 208.4,159.8 209.2,161.4 210.0,163.0 210.8,164.5 211.6,166.0 212.3,167.5 213.1,168.8 213.9,170.2 214.7,171.4 215.4,172.7 216.2,173.8 217.0,174.9 217.8,175.9 218.6,176.9 219.3,177.8 220.1,178.6 220.9,179.3 221.7,180.0 222.4,180.5 223.2,181.0 224.0,181.4 224.8,181.7 225.6,181.9 226.3,182.1 227.1,182.1 227.9,182.0 228.7,181.9 229.4,181.6 230.2,181.2 231.0,180.7 231.8,180.1 232.6,179.4 233.3,178.5 234.1,177.6 234.9,176.5 235.7,175.3 236.4,173.9 237.2,172.5 238.0,170.8 238.8,169.1 239.6,167.2 240.3,165.2 241.1,163.0 241.9,160.6 242.7,158.2 243.4,155.5 244.2,152.7 245.0,149.7 245.8,146.6 246.6,143.3 247.3,139.8 248.1,136.1 248.9,132.3 249.7,128.3 250.4,124.1 251.2,119.7 252.0,115.1 252.8,110.3 253.6,105.3 254.3,100.1 255.1,94.8 255.9,89.2 256.7,83.3 257.4,77.3 258.2,71.0 259.0,64.6 259.8,57.9 260.6,50.9 261.3,43.7 262.1,36.3 262.9,28.7 263.7,20.8 264.4,12.6 265.2,4.2\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><circle cx=\"23.3\" cy=\"83.3\" r=\"3\" fill=\"#b91c1c\"/><text x=\"18.3\" y=\"97.3\" font-size=\"12\">-3</text><circle cx=\"101.1\" cy=\"83.3\" r=\"3\" fill=\"#b91c1c\"/><text x=\"96.1\" y=\"97.3\" font-size=\"12\">-1</text><circle cx=\"178.9\" cy=\"83.3\" r=\"3\" fill=\"#b91c1c\"/><text x=\"173.9\" y=\"97.3\" font-size=\"12\">1</text><circle cx=\"256.7\" cy=\"83.3\" r=\"3\" fill=\"#b91c1c\"/><text x=\"251.7\" y=\"97.3\" font-size=\"12\">3</text><circle cx=\"140.0\" cy=\"27.8\" r=\"3\" fill=\"#b91c1c\"/><text x=\"146.0\" y=\"31.8\" font-size=\"12\">2</text></svg><div style=\"font-size:0.85rem;color:#64748b\">Đồ thị cắt trục hoành tại $x=-3;-1;1;3$, đạt cực đại tại $(0;2)$ và có hai điểm cực tiểu đối xứng qua $Oy$ (khoảng $x=\\pm2$). Hình trên là minh họa dựng lại theo mô tả của đề.</div>",
+    "options": [
+      {
+        "key": "A",
+        "text": "$(-1;0)$."
+      },
+      {
+        "key": "B",
+        "text": "$(-3;0)$."
+      },
+      {
+        "key": "C",
+        "text": "$(-3;-1)$."
+      },
+      {
+        "key": "D",
+        "text": "$(1;3)$."
+      }
+    ],
+    "answer": "A",
+    "explanation": "Quan sát đồ thị: hàm số đồng biến trên $(-2;0)$ và $(2;+\\infty)$ (đồ thị đi lên từ trái sang phải), nghịch biến trên $(-\\infty;-2)$ và $(0;2)$. Khoảng $(-1;0)\\subset(-2;0)$ nên hàm số đồng biến trên $(-1;0)$. Các khoảng $(-3;0)$, $(-3;-1)$, $(1;3)$ đều chứa điểm cực trị bên trong nên không đơn điệu."
+  },
+  {
+    "id": 2,
+    "part": 1,
+    "partLabel": "Phần I – Câu 2",
+    "topic": "Giá trị lớn nhất",
+    "maxScore": 0.25,
+    "prompt": "Giá trị lớn nhất của hàm số $f(x)=x^3-8x^2+16x-9$ trên đoạn $[1;3]$ là",
+    "options": [
+      {
+        "key": "A",
+        "text": "$\\max_{[1;3]}f(x)=0$."
+      },
+      {
+        "key": "B",
+        "text": "$\\max_{[1;3]}f(x)=\\dfrac{13}{27}$."
+      },
+      {
+        "key": "C",
+        "text": "$\\max_{[1;3]}f(x)=-6$."
+      },
+      {
+        "key": "D",
+        "text": "$\\max_{[1;3]}f(x)=5$."
+      }
+    ],
+    "answer": "B",
+    "explanation": "$f'(x)=3x^2-16x+16=0\\Leftrightarrow x=4$ hoặc $x=\\dfrac43$; chỉ $x=\\dfrac43\\in[1;3]$. Ta có $f(1)=0$, $f\\left(\\dfrac43\\right)=\\dfrac{13}{27}$, $f(3)=-6$. Vậy $\\max f=\\dfrac{13}{27}$."
+  },
+  {
+    "id": 3,
+    "part": 1,
+    "partLabel": "Phần I – Câu 3",
+    "topic": "Quan hệ vuông góc",
+    "maxScore": 0.25,
+    "prompt": "Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$, $SA=SC$, $SB=SD$. Trong các khẳng định sau khẳng định nào đúng?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$SA\\perp(ABCD)$."
+      },
+      {
+        "key": "B",
+        "text": "$SO\\perp(ABCD)$."
+      },
+      {
+        "key": "C",
+        "text": "$SC\\perp(ABCD)$."
+      },
+      {
+        "key": "D",
+        "text": "$SB\\perp(ABCD)$."
+      }
+    ],
+    "answer": "B",
+    "explanation": "Tam giác $SAC$ cân tại $S$ có $O$ là trung điểm $AC$ nên $SO\\perp AC$. Tam giác $SBD$ cân tại $S$ có $O$ là trung điểm $BD$ nên $SO\\perp BD$. Vì $AC$, $BD$ cắt nhau trong $(ABCD)$ nên $SO\\perp(ABCD)$."
+  },
+  {
+    "id": 4,
+    "part": 1,
+    "partLabel": "Phần I – Câu 4",
+    "topic": "Cực trị hàm số",
+    "maxScore": 0.25,
+    "prompt": "Hàm số $y=x^2\\ln x$ đạt cực trị tại điểm",
+    "options": [
+      {
+        "key": "A",
+        "text": "$x=\\sqrt{\\mathrm e}$."
+      },
+      {
+        "key": "B",
+        "text": "$x=0$; $x=\\dfrac1{\\sqrt{\\mathrm e}}$."
+      },
+      {
+        "key": "C",
+        "text": "$x=0$."
+      },
+      {
+        "key": "D",
+        "text": "$x=\\dfrac1{\\sqrt{\\mathrm e}}$."
+      }
+    ],
+    "answer": "D",
+    "explanation": "Tập xác định $(0;+\\infty)$. $y'=2x\\ln x+x=x(2\\ln x+1)=0\\Leftrightarrow\\ln x=-\\dfrac12\\Leftrightarrow x=\\dfrac1{\\sqrt{\\mathrm e}}$ ($x=0$ không thuộc tập xác định). $y'$ đổi dấu từ âm sang dương tại điểm này nên đó là điểm cực trị."
+  },
+  {
+    "id": 5,
+    "part": 1,
+    "partLabel": "Phần I – Câu 5",
+    "topic": "Tiệm cận",
+    "maxScore": 0.25,
+    "prompt": "Cho hàm số $y=f(x)$ có bảng biến thiên như sau.<div class=\"math-table-wrap\"><table class=\"math-table\"><tr><th>$x$</th><td>$-\\infty$</td><td>$2$</td><td>$+\\infty$</td></tr><tr><th>$y'$</th><td>$-$</td><td>$\\|$</td><td>$-$</td></tr><tr><th>$y$</th><td>$0\\ \\searrow\\ -\\infty$</td><td>$\\|$</td><td>$+\\infty\\ \\searrow\\ -\\infty$</td></tr></table></div>Tổng số đường tiệm cận (bao gồm tiệm cận đứng và tiệm cận ngang) của đồ thị hàm số là",
+    "options": [
+      {
+        "key": "A",
+        "text": "$0$."
+      },
+      {
+        "key": "B",
+        "text": "$3$."
+      },
+      {
+        "key": "C",
+        "text": "$2$."
+      },
+      {
+        "key": "D",
+        "text": "$1$."
+      }
+    ],
+    "answer": "C",
+    "explanation": "$\\lim_{x\\to-\\infty}y=0$ nên $y=0$ là tiệm cận ngang. $\\lim_{x\\to2^-}y=-\\infty$ nên $x=2$ là tiệm cận đứng. $\\lim_{x\\to+\\infty}y=-\\infty$ nên không có tiệm cận ngang ở phía $+\\infty$. Vậy đồ thị có $2$ đường tiệm cận."
+  },
+  {
+    "id": 6,
+    "part": 1,
+    "partLabel": "Phần I – Câu 6",
+    "topic": "Vectơ trong hình hộp",
+    "maxScore": 0.25,
+    "prompt": "Cho hình hộp $ABCD.A'B'C'D'$. Vectơ $\\vec v=\\overrightarrow{B'A'}+\\overrightarrow{B'C'}+\\overrightarrow{B'B}$ bằng vectơ nào dưới đây?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$\\overrightarrow{DB'}$."
+      },
+      {
+        "key": "B",
+        "text": "$\\overrightarrow{B'D'}$."
+      },
+      {
+        "key": "C",
+        "text": "$\\overrightarrow{BD'}$."
+      },
+      {
+        "key": "D",
+        "text": "$\\overrightarrow{B'D}$."
+      }
+    ],
+    "answer": "D",
+    "explanation": "Theo quy tắc hình hộp (đỉnh $B'$), $\\overrightarrow{B'A'}+\\overrightarrow{B'C'}+\\overrightarrow{B'B}=\\overrightarrow{B'D}$."
+  },
+  {
+    "id": 7,
+    "part": 1,
+    "partLabel": "Phần I – Câu 7",
+    "topic": "Trung vị ghép nhóm",
+    "maxScore": 0.25,
+    "prompt": "Cân nặng của $30$ người trưởng thành được ghi lại ở bảng sau:<div class=\"math-table-wrap\"><table class=\"math-table\"><tr><th>Cân nặng</th><td>$[50;60)$</td><td>$[60;70)$</td><td>$[70;80)$</td><td>$[80;90)$</td><td>$[90;100)$</td></tr><tr><th>Số người</th><td>$7$</td><td>$16$</td><td>$4$</td><td>$2$</td><td>$1$</td></tr></table></div>Trung vị của mẫu số liệu gốc thuộc khoảng nào trong các khoảng dưới đây?",
+    "options": [
+      {
+        "key": "A",
+        "text": "$[60;70)$."
+      },
+      {
+        "key": "B",
+        "text": "$[70;80)$."
+      },
+      {
+        "key": "C",
+        "text": "$[80;90)$."
+      },
+      {
+        "key": "D",
+        "text": "$[90;100)$."
+      }
+    ],
+    "answer": "A",
+    "explanation": "$n=30$, trung vị là trung bình cộng của giá trị thứ $15$ và thứ $16$. Tần số tích lũy: $7;\\,23;\\,27;\\,29;\\,30$. Giá trị thứ $15$ và $16$ đều thuộc nhóm $[60;70)$."
+  },
+  {
+    "id": 8,
+    "part": 1,
+    "partLabel": "Phần I – Câu 8",
+    "topic": "Góc giữa hai vectơ",
+    "maxScore": 0.25,
+    "prompt": "Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a\\sqrt2$. Góc giữa hai vectơ $\\overrightarrow{AB'}$ và $\\overrightarrow{A'C'}$ bằng:",
+    "options": [
+      {
+        "key": "A",
+        "text": "$30^\\circ$."
+      },
+      {
+        "key": "B",
+        "text": "$45^\\circ$."
+      },
+      {
+        "key": "C",
+        "text": "$60^\\circ$."
+      },
+      {
+        "key": "D",
+        "text": "$90^\\circ$."
+      }
+    ],
+    "answer": "C",
+    "explanation": "$\\overrightarrow{A'C'}=\\overrightarrow{AC}$ nên góc cần tìm là góc giữa $\\overrightarrow{AB'}$ và $\\overrightarrow{AC}$, tức $\\widehat{B'AC}$. Tam giác $AB'C$ có $AB'=B'C=CA=a\\sqrt2\\cdot\\sqrt2=2a$ nên đều, suy ra góc bằng $60^\\circ$."
+  },
+  {
+    "id": 9,
+    "part": 1,
+    "partLabel": "Phần I – Câu 9",
+    "topic": "Tâm đối xứng",
+    "maxScore": 0.25,
+    "prompt": "Cho hàm số $y=\\dfrac{2x-1}{x+2}$ có đồ thị $(C)$. Tọa độ điểm $I$ là tâm đối xứng của đồ thị hàm số là",
+    "options": [
+      {
+        "key": "A",
+        "text": "$I(-2;2)$."
+      },
+      {
+        "key": "B",
+        "text": "$I\\left(-2;-\\dfrac12\\right)$."
+      },
+      {
+        "key": "C",
+        "text": "$I(2;2)$."
+      },
+      {
+        "key": "D",
+        "text": "$I\\left(2;\\dfrac12\\right)$."
+      }
+    ],
+    "answer": "A",
+    "explanation": "Tiệm cận đứng $x=-2$, tiệm cận ngang $y=2$ nên tâm đối xứng là $I(-2;2)$."
+  },
+  {
+    "id": 10,
+    "part": 1,
+    "partLabel": "Phần I – Câu 10",
+    "topic": "Thể tích khối chóp",
+    "maxScore": 0.25,
+    "prompt": "Cho khối chóp có diện tích đáy bằng $a^2$ và chiều cao bằng $2a$. Thể tích của khối chóp đã cho bằng",
+    "options": [
+      {
+        "key": "A",
+        "text": "$\\dfrac{2a^3}{3}$."
+      },
+      {
+        "key": "B",
+        "text": "$2a^3$."
+      },
+      {
+        "key": "C",
+        "text": "$4a^3$."
+      },
+      {
+        "key": "D",
+        "text": "$a^3$."
+      }
+    ],
+    "answer": "A",
+    "explanation": "$V=\\dfrac13\\cdot a^2\\cdot2a=\\dfrac{2a^3}{3}$."
+  },
+  {
+    "id": 11,
+    "part": 1,
+    "partLabel": "Phần I – Câu 11",
+    "topic": "Độ lệch chuẩn ghép nhóm",
+    "maxScore": 0.25,
+    "prompt": "Bảng số liệu ghép nhóm về chiều cao đo được của $30$ học sinh nam lớp 12A2 đầu năm học $2024-2025$ của một trường THPT được cho như sau:<div class=\"math-table-wrap\"><table class=\"math-table\"><tr><th>Chiều cao</th><td>$[150;155)$</td><td>$[155;160)$</td><td>$[160;165)$</td><td>$[165;170)$</td><td>$[170;175)$</td></tr><tr><th>Tần số</th><td>$3$</td><td>$7$</td><td>$10$</td><td>$7$</td><td>$3$</td></tr></table></div>Tính độ lệch chuẩn của mẫu số liệu ghép nhóm trên.",
+    "options": [
+      {
+        "key": "A",
+        "text": "$\\dfrac{\\sqrt{285}}{3}$."
+      },
+      {
+        "key": "B",
+        "text": "$\\dfrac{\\sqrt{287}}{3}$."
+      },
+      {
+        "key": "C",
+        "text": "$4\\sqrt2$."
+      },
+      {
+        "key": "D",
+        "text": "$\\sqrt{71}$."
+      }
+    ],
+    "answer": "A",
+    "explanation": "Giá trị đại diện $152{,}5;\\,157{,}5;\\,162{,}5;\\,167{,}5;\\,172{,}5$, số trung bình $\\bar x=162{,}5$. $s^2=\\dfrac{3\\cdot10^2+7\\cdot5^2+10\\cdot0+7\\cdot5^2+3\\cdot10^2}{30}=\\dfrac{950}{30}=\\dfrac{95}{3}$. Vậy $s=\\sqrt{\\dfrac{95}{3}}=\\dfrac{\\sqrt{285}}{3}$."
+  },
+  {
+    "id": 12,
+    "part": 1,
+    "partLabel": "Phần I – Câu 12",
+    "topic": "Tiếp tuyến",
+    "maxScore": 0.25,
+    "prompt": "Phương trình tiếp tuyến của đồ thị hàm số $y=f(x)=(x^2-1)^2$ tại điểm $M(2;9)$ là",
+    "options": [
+      {
+        "key": "A",
+        "text": "$y=6x-3$."
+      },
+      {
+        "key": "B",
+        "text": "$y=8x-7$."
+      },
+      {
+        "key": "C",
+        "text": "$y=24x-39$."
+      },
+      {
+        "key": "D",
+        "text": "$y=6x+21$."
+      }
+    ],
+    "answer": "C",
+    "explanation": "$f'(x)=2(x^2-1)\\cdot2x=4x(x^2-1)$, $f'(2)=24$. Tiếp tuyến: $y=24(x-2)+9=24x-39$."
+  },
+  {
+    "id": 13,
+    "part": 2,
+    "partLabel": "Phần II – Câu 1",
+    "topic": "Vectơ trong tứ diện",
+    "maxScore": 1.0,
+    "prompt": "Cho tứ diện $ABCD$ có $G$ là trọng tâm của tam giác $BCD$, $M$ là trung điểm $AB$. Gọi $I$ là điểm thuộc đoạn thẳng $AG$ sao cho $4AI=3AG$. Xét tính đúng sai của các mệnh đề sau:",
+    "statements": [
+      {
+        "key": "a",
+        "text": "$\\overrightarrow{MA}=-\\overrightarrow{MB}$.",
+        "answer": true
+      },
+      {
+        "key": "b",
+        "text": "$\\overrightarrow{AB}+\\overrightarrow{AC}+\\overrightarrow{AD}=3\\overrightarrow{AG}$.",
+        "answer": true
+      },
+      {
+        "key": "c",
+        "text": "$\\overrightarrow{IA}=4\\overrightarrow{IG}$.",
+        "answer": false
+      },
+      {
+        "key": "d",
+        "text": "$4\\overrightarrow{MI}=\\overrightarrow{AB}-\\overrightarrow{AC}-\\overrightarrow{AD}$.",
+        "answer": false
+      }
+    ],
+    "explanation": "a) Đúng: $M$ là trung điểm $AB$. b) Đúng: $G$ là trọng tâm tam giác $BCD$ nên $\\overrightarrow{AB}+\\overrightarrow{AC}+\\overrightarrow{AD}=3\\overrightarrow{AG}$. c) Sai: $\\overrightarrow{AI}=\\dfrac34\\overrightarrow{AG}$ nên $\\overrightarrow{IG}=\\dfrac14\\overrightarrow{AG}$ và $\\overrightarrow{IA}=-\\dfrac34\\overrightarrow{AG}=-3\\overrightarrow{IG}$. d) Sai: $\\overrightarrow{MI}=\\overrightarrow{AI}-\\overrightarrow{AM}=\\dfrac34\\overrightarrow{AG}-\\dfrac12\\overrightarrow{AB}=\\dfrac14(\\overrightarrow{AB}+\\overrightarrow{AC}+\\overrightarrow{AD})-\\dfrac12\\overrightarrow{AB}$, suy ra $4\\overrightarrow{MI}=-\\overrightarrow{AB}+\\overrightarrow{AC}+\\overrightarrow{AD}$ (ngược dấu với mệnh đề)."
+  },
+  {
+    "id": 14,
+    "part": 2,
+    "partLabel": "Phần II – Câu 2",
+    "topic": "Ứng dụng đạo hàm - Địa hình",
+    "maxScore": 1.0,
+    "prompt": "Lát cắt theo phương thẳng đứng của một khu địa hình gồm một ngọn đồi và một thung lũng trong khu du lịch sinh thái được mô hình hóa trong hệ trục tọa độ $Oxy$ bởi đồ thị hàm số $y=f(x)=0{,}05x^3-0{,}6x^2+1{,}8x$ ($0\\le x\\le7$), trong đó trục $Ox$ nằm ngang ứng với mốc độ cao $0$ m và đơn vị trên cả hai trục là $10$ m. Trên lát cắt này, điểm cực đại $A$ ứng với đỉnh đồi và điểm cực tiểu $B$ ứng với đáy thung lũng. Xét tính đúng sai của các mệnh đề sau:",
+    "statements": [
+      {
+        "key": "a",
+        "text": "Đỉnh đồi $A$ là điểm cao nhất trên toàn bộ lát cắt địa hình này và có độ cao bằng $16$ m so với mốc $0$ m.",
+        "answer": true
+      },
+      {
+        "key": "b",
+        "text": "Khoảng cách theo đường chim bay giữa đỉnh đồi $A$ và đáy thung lũng $B$ lớn hơn $45$ m.",
+        "answer": false
+      },
+      {
+        "key": "c",
+        "text": "Trên sườn đồi đi xuống từ đỉnh đồi $A$ đến đáy thung lũng $B$, độ dốc $|f'(x)|$ lớn nhất tại điểm có độ cao $8$ m và góc nghiêng của sườn đồi so với phương ngang tại điểm đó lớn hơn $30^\\circ$.",
+        "answer": true
+      },
+      {
+        "key": "d",
+        "text": "Người ta xây một tháp quan sát thẳng đứng đặt tại vị trí $M$ trên sườn đồi có hoành độ $x=1$. Nếu tháp cao $9$ m thì từ đỉnh tháp có thể nhìn thẳng tới đáy thung lũng $B$ mà không bị ngọn đồi che khuất.",
+        "answer": false
+      }
+    ],
+    "explanation": "$f'(x)=0{,}15x^2-1{,}2x+1{,}8=0\\Leftrightarrow x=2$ hoặc $x=6$. $f(2)=1{,}6$ (cực đại, $A(2;1{,}6)$), $f(6)=0$ (cực tiểu, $B(6;0)$). a) Đúng: $f(0)=0$, $f(7)=0{,}35$ nên giá trị lớn nhất là $1{,}6$ đơn vị $=16$ m. b) Sai: $AB=\\sqrt{(6-2)^2+1{,}6^2}=\\sqrt{18{,}56}\\approx4{,}31$ đơn vị $\\approx43{,}1$ m $<45$ m. c) Đúng: trên $[2;6]$, $f'(x)$ nhỏ nhất tại $x=4$ với $f'(4)=-0{,}6$ nên $|f'|$ lớn nhất; $f(4)=0{,}8$ đơn vị $=8$ m; góc nghiêng $\\arctan0{,}6\\approx31^\\circ>30^\\circ$. d) Sai: $M(1;1{,}25)$, đỉnh tháp cao $12{,}5+9=21{,}5$ m, tức điểm $(1;2{,}15)$. Đường ngắm tới $B(6;0)$: $y=2{,}15-0{,}43(x-1)$. Hiệu (đường ngắm $-$ đồi) đạt giá trị nhỏ nhất $\\approx-0{,}06<0$ tại $x\\approx2{,}94$, nghĩa là đồi nhô lên cao hơn đường ngắm nên bị che khuất."
+  },
+  {
+    "id": 15,
+    "part": 2,
+    "partLabel": "Phần II – Câu 3",
+    "topic": "Tọa độ - Tháp biểu tượng",
+    "maxScore": 1.0,
+    "prompt": "Tại một quảng trường, người ta xây dựng một tháp biểu tượng kiến trúc gồm hai phần ghép khít với nhau: phần thân dưới là hình lăng trụ tam giác đều $ABC.MNP$ có cạnh đáy bằng $6$ m, chiều cao bằng $8$ m và phần chóp trên là tứ diện đều $T.ABC$. Chọn hệ trục tọa độ $Oxyz$ (đơn vị trên mỗi trục là $1$ m) sao cho đáy $MNP$ nằm trên mặt đất $(Oxy)$, gốc $O$ là trung điểm của cạnh $MP$, tia $Ox$ chứa điểm $P$, tia $Oy$ đi qua đỉnh $N$ và tia $Oz$ hướng thẳng đứng lên trời. Xét tính đúng sai của các mệnh đề sau:",
+    "statements": [
+      {
+        "key": "a",
+        "text": "Tọa độ các đỉnh $A,B,C$ và $T$ lần lượt là $A(-3;0;8)$, $B(0;3\\sqrt3;8)$, $C(3;0;8)$ và $T(0;\\sqrt3;8+2\\sqrt6)$.",
+        "answer": true
+      },
+      {
+        "key": "b",
+        "text": "Thể tích toàn bộ khối tháp (làm tròn đến hàng phần mười) bằng $150{,}2\\ \\text{m}^3$.",
+        "answer": true
+      },
+      {
+        "key": "c",
+        "text": "Bên trong tháp, người ta căng hai sợi dây đèn trang trí theo hai đoạn thẳng $TM$ và $TN$. Góc tạo bởi hai đoạn dây $TM$ và $TN$ (làm tròn đến độ) bằng $26^\\circ$.",
+        "answer": true
+      },
+      {
+        "key": "d",
+        "text": "Trên đỉnh $T$ của tháp có lắp một cụm đèn hiệu nặng $1800$ N (trọng lực hướng theo chiều âm trục $Oz$). Khi có một cơn gió mạnh tác dụng lên cụm đèn theo phương song song và cùng chiều với tia $Oy$ có cường độ $300$ N, ba thanh khung mái $AT$, $BT$, $CT$ tác dụng lên cụm đèn các lực đẩy $\\vec F_1,\\vec F_2,\\vec F_3$ tương ứng cùng hướng với các vectơ $\\overrightarrow{AT},\\overrightarrow{BT},\\overrightarrow{CT}$ để giữ cụm đèn đứng yên cân bằng. Khi đó, cường độ lực tác dụng dọc theo thanh $BT$ không vượt quá $1000$ N.",
+        "answer": false
+      }
+    ],
+    "explanation": "a) Đúng: $M(-3;0;0)$, $P(3;0;0)$, $N(0;3\\sqrt3;0)$ nên $A(-3;0;8)$, $B(0;3\\sqrt3;8)$, $C(3;0;8)$. Trọng tâm $ABC$ là $(0;\\sqrt3;8)$; chiều cao tứ diện đều cạnh $6$ là $6\\sqrt{\\tfrac23}=2\\sqrt6$ nên $T(0;\\sqrt3;8+2\\sqrt6)$. b) Đúng: $V=\\dfrac{\\sqrt3}{4}\\cdot36\\cdot8+\\dfrac{6^3}{6\\sqrt2}=72\\sqrt3+18\\sqrt2\\approx150{,}2$ m$^3$. c) Đúng: $\\overrightarrow{TM}=(-3;-\\sqrt3;-h)$, $\\overrightarrow{TN}=(0;2\\sqrt3;-h)$ với $h=8+2\\sqrt6$. $\\cos=\\dfrac{h^2-6}{h^2+12}\\approx0{,}899\\Rightarrow$ góc $\\approx26^\\circ$. d) Sai: ba lực cùng hướng với $\\overrightarrow{AT}=(3;\\sqrt3;2\\sqrt6)$, $\\overrightarrow{BT}=(0;-2\\sqrt3;2\\sqrt6)$, $\\overrightarrow{CT}=(-3;\\sqrt3;2\\sqrt6)$ (đều dài $6$) và cân bằng với $(0;-300;1800)$ là tổng của gió và trọng lực đảo dấu. Do đối xứng $F_1=F_3=f$. Phương $Oy$: $\\dfrac{\\sqrt3}{3}(f-F_2)=-300\\Rightarrow F_2=f+300\\sqrt3$. Phương $Oz$: $\\dfrac{\\sqrt6}{3}(2f+F_2)=1800\\Rightarrow2f+F_2\\approx2204{,}5$. Suy ra $f\\approx561{,}6$ và $F_2\\approx1081{,}3$ N $>1000$ N."
+  },
+  {
+    "id": 16,
+    "part": 2,
+    "partLabel": "Phần II – Câu 4",
+    "topic": "Bài toán tối ưu - Chu vi cố định",
+    "maxScore": 1.0,
+    "prompt": "Bác Hùng tháo một khung kẽm chữ nhật $3\\,\\text{dm}\\times5\\,\\text{dm}$ để được một sợi dây thẳng, bác cắt sợi dây này thành $2$ đoạn: một đoạn uốn thành tam giác đều cạnh $a$; đoạn còn lại uốn thành hình bán nguyệt bán kính $R$ (khép kín, bao gồm cả đường kính). Xét tính đúng sai của các mệnh đề sau:",
+    "statements": [
+      {
+        "key": "a",
+        "text": "Nếu $a=2$ dm thì diện tích hình bán nguyệt bằng $\\dfrac{50\\pi}{(\\pi+2)^2}$ dm$^2$.",
+        "answer": true
+      },
+      {
+        "key": "b",
+        "text": "Nếu $R=1{,}5$ dm thì diện tích tam giác đều bằng $3{,}5$ dm$^2$ (làm tròn đến hàng phần chục của dm$^2$).",
+        "answer": false
+      },
+      {
+        "key": "c",
+        "text": "Nếu $a=R$ thì tỉ số chu vi tam giác đều đối với chu vi hình bán nguyệt bằng $\\dfrac{3}{\\pi+3}$.",
+        "answer": false
+      },
+      {
+        "key": "d",
+        "text": "Nếu tổng diện tích tam giác đều và hình bán nguyệt đạt cực tiểu thì $\\dfrac aR=2{,}2$ (làm tròn đến hàng phần chục).",
+        "answer": false
+      }
+    ],
+    "explanation": "Chiều dài sợi dây bằng chu vi khung: $2(3+5)=16$ dm, nên $3a+(\\pi+2)R=16$. a) Đúng: $a=2\\Rightarrow(\\pi+2)R=10\\Rightarrow R=\\dfrac{10}{\\pi+2}$, diện tích $\\dfrac{\\pi R^2}{2}=\\dfrac{50\\pi}{(\\pi+2)^2}$. b) Sai: $R=1{,}5\\Rightarrow a=\\dfrac{16-1{,}5(\\pi+2)}{3}\\approx2{,}76$, diện tích $\\dfrac{\\sqrt3}{4}a^2\\approx3{,}3$ dm$^2$. c) Sai: chu vi tam giác $3a=3R$, chu vi hình bán nguyệt $(\\pi+2)R$ nên tỉ số là $\\dfrac{3}{\\pi+2}$. d) Sai: tổng diện tích $S=\\dfrac{\\sqrt3}{4}a^2+\\dfrac\\pi2R^2$ cực tiểu khi $\\dfrac{\\sqrt3a/2}{3}=\\dfrac{\\pi R}{\\pi+2}$ (nhân tử Lagrange hoặc thế $R$ theo $a$ rồi đạo hàm), tức $\\dfrac aR=\\dfrac{2\\sqrt3\\pi}{\\pi+2}\\approx2{,}12\\approx2{,}1$ (không phải $2{,}2$)."
+  },
+  {
+    "id": 17,
+    "part": 3,
+    "partLabel": "Phần III – Câu 1",
+    "topic": "Tọa độ - Chuyển động",
+    "maxScore": 0.5,
+    "prompt": "Trong không gian $Oxyz$, đơn vị $50$ km, một con tàu vũ trụ bay thẳng từ $A(-3;1;2)$ đến $B(2;7;-4)$ mất $45$ phút. Sau đó tàu điều chỉnh nhỏ hướng bay sao cho chiều chuyển động thẳng lúc này hợp với vectơ $\\overrightarrow{AB}$ một góc $15^\\circ$, vẫn giữ nguyên tốc độ ban đầu và bay thêm $30$ phút thì đến vị trí $C$. Hỏi khoảng cách thực tế của hai vị trí $A,C$ bằng bao nhiêu km (làm tròn đến hàng đơn vị)?",
+    "displayAnswer": "814",
+    "acceptedValues": [
+      814
+    ],
+    "tolerance": 0.5,
+    "explanation": "$\\overrightarrow{AB}=(5;6;-6)$, $AB=\\sqrt{97}$ (đơn vị $50$ km). Giữ nguyên tốc độ nên $BC=\\dfrac{30}{45}AB=\\dfrac23\\sqrt{97}$. Vì $(\\overrightarrow{AB},\\overrightarrow{BC})=15^\\circ$ nên $AC^2=AB^2+BC^2+2AB\\cdot BC\\cos15^\\circ=97+\\dfrac49\\cdot97+\\dfrac43\\cdot97\\cos15^\\circ\\approx265{,}05$, suy ra $AC\\approx16{,}28$ đơn vị $\\approx814$ km."
+  },
+  {
+    "id": 18,
+    "part": 3,
+    "partLabel": "Phần III – Câu 2",
+    "topic": "Ứng dụng đạo hàm - Tốc độ dâng",
+    "maxScore": 0.5,
+    "prompt": "Một cái chậu đựng nước hình bán cầu có bán kính bằng $2$ dm. Người ta đặt một ống nhựa và cho nước vào chậu với lưu lượng nước không đổi bằng $0{,}3$ lít/phút. Đến phút thứ $6$, tốc độ dâng lên của nước trong chậu bằng bao nhiêu dm/phút (làm tròn đến hàng phần trăm)?",
+    "displayAnswer": "0,05",
+    "acceptedValues": [
+      0.05
+    ],
+    "tolerance": 0.0051,
+    "explanation": "Thể tích chỏm cầu cao $h$ trong bán cầu bán kính $R=2$: $V(h)=\\pi h^2\\left(R-\\dfrac h3\\right)=\\pi\\left(2h^2-\\dfrac{h^3}{3}\\right)$ (dm$^3$). Đến phút thứ $6$: $V=0{,}3\\cdot6=1{,}8$ dm$^3$, giải được $h\\approx0{,}5622$ dm. Từ $\\dfrac{dV}{dt}=V'(h)\\cdot\\dfrac{dh}{dt}$ với $V'(h)=\\pi h(4-h)$ và $\\dfrac{dV}{dt}=0{,}3$ dm$^3$/phút: $\\dfrac{dh}{dt}=\\dfrac{0{,}3}{\\pi\\cdot0{,}5622\\cdot3{,}4378}\\approx0{,}0494\\approx0{,}05$ dm/phút."
+  },
+  {
+    "id": 19,
+    "part": 3,
+    "partLabel": "Phần III – Câu 3",
+    "topic": "Tối ưu - Hình thang cân",
+    "maxScore": 0.5,
+    "prompt": "Ông Quyết làm một cái máng thoát nước mưa, mặt cắt ngang của máng là hình thang cân có độ dài hai cạnh bên và cạnh đáy đều bằng $20$ cm, thành máng nghiêng với mặt nằm ngang một góc $\\varphi$ với $0^\\circ<\\varphi<90^\\circ$. Hỏi ông Quyết phải thiết kế máng để giá trị $\\cot\\varphi$ bằng bao nhiêu để diện tích mặt cắt ngang của máng là lớn nhất (làm tròn đến hàng phần trăm)?",
+    "displayAnswer": "0,58",
+    "acceptedValues": [
+      0.58
+    ],
+    "tolerance": 0.006,
+    "explanation": "Chiều cao hình thang $20\\sin\\varphi$, đáy lớn $20+40\\cos\\varphi$. Diện tích $S=\\dfrac{20+20+40\\cos\\varphi}{2}\\cdot20\\sin\\varphi=400\\sin\\varphi(1+\\cos\\varphi)$. $S'=400(\\cos\\varphi+\\cos2\\varphi)=0\\Leftrightarrow2\\cos^2\\varphi+\\cos\\varphi-1=0\\Leftrightarrow\\cos\\varphi=\\dfrac12$, tức $\\varphi=60^\\circ$ (đạt cực đại). Khi đó $\\cot\\varphi=\\dfrac1{\\sqrt3}\\approx0{,}58$."
+  },
+  {
+    "id": 20,
+    "part": 3,
+    "partLabel": "Phần III – Câu 4",
+    "topic": "Cấp số nhân lùi vô hạn",
+    "maxScore": 0.5,
+    "prompt": "Một chiếc đèn chùm trang trí trần nhà được thiết kế phần rủ xuống là một dải LED tạo thành đường xoắn ốc bởi các nửa đường tròn liên tiếp. Theo mô hình lý tưởng, dải LED gồm vô hạn nửa đường tròn như thế, nửa đường tròn đầu tiên có bán kính $R_1=30$ cm. Kể từ nửa đường tròn thứ hai, bán kính của nó luôn bằng $\\dfrac23$ bán kính của nửa đường tròn ngay trước đó. Tính tổng chiều dài của toàn bộ sợi dây LED tạo nên đường xoắn ốc đó và làm tròn đến hàng đơn vị cm.",
+    "displayAnswer": "283",
+    "acceptedValues": [
+      283
+    ],
+    "tolerance": 0.5,
+    "explanation": "Nửa đường tròn bán kính $R_n$ có độ dài $\\pi R_n$. Các bán kính $R_n=30\\left(\\dfrac23\\right)^{n-1}$ lập thành cấp số nhân lùi vô hạn công bội $\\dfrac23$. Tổng chiều dài $=\\pi\\cdot\\dfrac{30}{1-\\frac23}=90\\pi\\approx282{,}74\\approx283$ cm."
+  },
+  {
+    "id": 21,
+    "part": 3,
+    "partLabel": "Phần III – Câu 5",
+    "topic": "Tọa độ - Trực tâm",
+    "maxScore": 0.5,
+    "prompt": "Tại một quảng trường, người ta lắp đặt một mái che nghệ thuật hình tam giác $ABC$ bằng vải bạt căng được neo cố định vào ba đỉnh trụ. Chọn hệ trục tọa độ $Oxyz$ (đơn vị trên mỗi trục là $1$ m, mặt phẳng $(Oxy)$ là mặt đất), tọa độ ba điểm neo là $A(1;2;5)$, $B(6;6;6)$ và $C(5;1;10)$. Để trang trí, đơn vị thi công dán ba dải đèn LED nằm sát trên mặt mái bạt, mỗi dải xuất phát từ một đỉnh và chạy vuông góc với cạnh đối diện của tam giác $ABC$; cả ba dải đèn này giao nhau tại vị trí $H(a;b;c)$ dùng để gắn bộ điều khiển trung tâm. Tính giá trị của biểu thức $T=1000a+100b+c$.",
+    "displayAnswer": "4307",
+    "acceptedValues": [
+      4307
+    ],
+    "tolerance": 0.5,
+    "explanation": "$H$ là trực tâm tam giác $ABC$. $H$ thỏa mãn: $\\overrightarrow{AH}\\cdot\\overrightarrow{BC}=0$, $\\overrightarrow{BH}\\cdot\\overrightarrow{AC}=0$ và $H\\in(ABC)$. Ta có $\\overrightarrow{BC}=(-1;-5;4)$, $\\overrightarrow{AC}=(4;-1;5)$, $\\overrightarrow{AB}=(5;4;1)$, $[\\overrightarrow{AB},\\overrightarrow{AC}]=(21;-21;-21)\\parallel(1;-1;-1)$ nên $(ABC):x-y-z+6=0$. Hệ: $-(a-1)-5(b-2)+4(c-5)=0$, $4(a-6)-(b-6)+5(c-6)=0$, $a-b-c+6=0$ cho $H(4;3;7)$. Kiểm tra $\\overrightarrow{CH}\\cdot\\overrightarrow{AB}=(-1)(5)+2\\cdot4+(-3)\\cdot1=0$ thỏa. Vậy $T=4000+300+7=4307$."
+  },
+  {
+    "id": 22,
+    "part": 3,
+    "partLabel": "Phần III – Câu 6",
+    "topic": "Xác suất - Chuỗi Markov",
+    "maxScore": 0.5,
+    "prompt": "Một con ếch ngồi trên lá sen số $1$ trong một hồ nước có $4$ lá sen. Mỗi lần nhảy, ếch sẽ nhảy ngẫu nhiên sang một trong $3$ lá sen còn lại với xác suất bằng nhau (không bao giờ nhảy tại chỗ). Xác suất để sau đúng $5$ lần nhảy, con ếch về đúng lá sen số $1$ là phân số tối giản $\\dfrac pq$ ($p,q\\in\\mathbb N^*$). Tính $T=50p+q$.",
+    "displayAnswer": "1081",
+    "acceptedValues": [
+      1081
+    ],
+    "tolerance": 0.5,
+    "explanation": "Gọi $a_n$ là xác suất sau $n$ lần nhảy ếch ở lá số $1$. Từ lá số $1$ nhảy sang lá khác nên $a_{n+1}=\\dfrac13(1-a_n)$, $a_0=1$. Đặt $b_n=a_n-\\dfrac14$ thì $b_{n+1}=-\\dfrac13b_n$, $b_0=\\dfrac34$, nên $a_n=\\dfrac14+\\dfrac34\\left(-\\dfrac13\\right)^n$. Với $n=5$: $a_5=\\dfrac14-\\dfrac34\\cdot\\dfrac1{243}=\\dfrac14\\cdot\\dfrac{80}{81}=\\dfrac{20}{81}$. Vậy $p=20$, $q=81$ và $T=50\\cdot20+81=1081$."
+  }
+];
+
+    /* =====================================================================
+       TRẠNG THÁI ỨNG DỤNG
+    ===================================================================== */
+    const state = {
+      studentName: "",
+      studentClass: "",
+      studentSchool: "THPT Ứng Hòa B",
+      teacherName: "Tổ Toán – Tin",
+      currentIndex: 0,
+      answers: {},       // q.id -> "A" | {a:true, b:false,...} | "24.4"
+      flags: new Set(),
+      remainingSeconds: EXAM_DURATION_SECONDS,
+      timerId: null,
+      startedAt: null,
+      submitted: false,
+      autoSubmitted: false,
+      fontScale: 1
+    };
+
+    /* =====================================================================
+       TIỆN ÍCH HIỂN THỊ & KATEX
+    ===================================================================== */
+    function renderMath(targetEl = document.body) {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(targetEl, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function applyFontScale(scale) {
+      state.fontScale = Math.min(1.25, Math.max(0.85, Math.round(scale * 100) / 100));
+      document.documentElement.style.setProperty("--font-scale", state.fontScale);
+      document.querySelectorAll(".scale-preset").forEach(btn => {
+        const s = parseFloat(btn.dataset.scale);
+        btn.classList.toggle("btn-primary", Math.abs(s - state.fontScale) < 0.02);
+        btn.classList.toggle("btn-outline", Math.abs(s - state.fontScale) >= 0.02);
+      });
+    }
+
+    function formatTime(totalSec) {
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function formatScoreVN(num) {
+      return num.toFixed(2).replace(".", ",");
+    }
+
+    function parseNumericInput(raw) {
+      if (!raw || typeof raw !== "string") return null;
+      const cleaned = raw.trim().replace(/\s+/g, "").replace(/,/g, ".");
+      if (!cleaned) return null;
+      if (/^[+-]?\d+(\.\d+)?\/[+-]?\d+(\.\d+)?$/.test(cleaned)) {
+        const [num, den] = cleaned.split("/").map(Number);
+        if (den === 0) return null;
+        return num / den;
+      }
+      if (/^[+-]?\d+(\.\d+)?$/.test(cleaned)) {
+        return parseFloat(cleaned);
+      }
+      return null;
+    }
+
+    function getQuestionStatus(q) {
+      const ans = state.answers[q.id];
+      if (q.part === 1) {
+        return ans ? "answered" : "unanswered";
+      }
+      if (q.part === 2) {
+        if (!ans) return "unanswered";
+        const count = Object.keys(ans).length;
+        if (count === 4) return "answered";
+        if (count > 0) return "partial";
+        return "unanswered";
+      }
+      if (q.part === 3) {
+        return (ans && ans.trim().length > 0) ? "answered" : "unanswered";
+      }
+      return "unanswered";
+    }
+
+    /* =====================================================================
+       KHỞI TẠO TRANG BÌA
+    ===================================================================== */
+    document.querySelectorAll(".scale-preset").forEach(btn => {
+      btn.addEventListener("click", () => applyFontScale(parseFloat(btn.dataset.scale)));
+    });
+
+    document.getElementById("btn-font-dec").addEventListener("click", () => applyFontScale(state.fontScale - 0.08));
+    document.getElementById("btn-font-reset").addEventListener("click", () => applyFontScale(1));
+    document.getElementById("btn-font-inc").addEventListener("click", () => applyFontScale(state.fontScale + 0.08));
+
+    document.getElementById("start-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameVal = document.getElementById("student-name").value.trim();
+      const classVal = document.getElementById("student-class").value.trim();
+      const schoolVal = document.getElementById("student-school").value.trim() || "THPT Ứng Hòa B";
+      const teacherVal = document.getElementById("teacher-name").value.trim() || "Tổ Toán – Tin";
+
+      document.getElementById("name-error").style.display = nameVal ? "none" : "block";
+      document.getElementById("class-error").style.display = classVal ? "none" : "block";
+      if (!nameVal || !classVal) return;
+
+      state.studentName = nameVal;
+      state.studentClass = classVal;
+      state.studentSchool = schoolVal;
+      state.teacherName = teacherVal;
+
+      startExam();
+    });
+
+    /* =====================================================================
+       BẮT ĐẦU LÀM BÀI & BỘ ĐẾM THỜI GIAN
+    ===================================================================== */
+    function startExam() {
+      state.currentIndex = 0;
+      state.answers = {};
+      state.flags = new Set();
+      state.remainingSeconds = EXAM_DURATION_SECONDS;
+      state.startedAt = Date.now();
+      state.submitted = false;
+      state.autoSubmitted = false;
+
+      document.getElementById("hdr-student").textContent = "Thí sinh: " + state.studentName;
+      document.getElementById("hdr-class").textContent = "Lớp: " + state.studentClass;
+      document.getElementById("hdr-school").textContent = "Trường: " + state.studentSchool;
+
+      document.getElementById("cover-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("exam-screen").classList.remove("hidden");
+
+      buildPalette();
+      renderCurrentQuestion();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startTimer() {
+      clearInterval(state.timerId);
+      updateTimerDisplay();
+      state.timerId = setInterval(() => {
+        state.remainingSeconds--;
+        updateTimerDisplay();
+        if (state.remainingSeconds <= 0) {
+          clearInterval(state.timerId);
+          state.autoSubmitted = true;
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const box = document.getElementById("timer-box");
+      document.getElementById("timer-display").textContent = formatTime(Math.max(0, state.remainingSeconds));
+      box.classList.remove("warning", "danger");
+      if (state.remainingSeconds <= 300) {
+        box.classList.add("danger");
+      } else if (state.remainingSeconds <= 900) {
+        box.classList.add("warning");
+      }
+    }
+
+    /* =====================================================================
+       BẢNG ĐIỀU HƯỚNG CÂU HỎI (QUESTION PALETTE)
+    ===================================================================== */
+    function buildPalette() {
+      const p1 = document.getElementById("palette-part1");
+      const p2 = document.getElementById("palette-part2");
+      const p3 = document.getElementById("palette-part3");
+      p1.innerHTML = "";
+      p2.innerHTML = "";
+      p3.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "palette-btn";
+        btn.id = "pal-btn-" + q.id;
+        btn.textContent = q.id;
+        btn.title = `${q.partLabel} (${q.topic})`;
+        btn.addEventListener("click", () => {
+          state.currentIndex = idx;
+          renderCurrentQuestion();
+        });
+
+        if (q.part === 1) p1.appendChild(btn);
+        else if (q.part === 2) p2.appendChild(btn);
+        else p3.appendChild(btn);
+      });
+      updatePaletteUI();
+    }
+
+    function updatePaletteUI() {
+      let completedCount = 0;
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.getElementById("pal-btn-" + q.id);
+        if (!btn) return;
+        const status = getQuestionStatus(q);
+        if (status === "answered") completedCount++;
+
+        btn.className = "palette-btn";
+        if (status === "answered") btn.classList.add("answered");
+        else if (status === "partial") btn.classList.add("partial");
+        if (state.flags.has(q.id)) btn.classList.add("flagged");
+        if (idx === state.currentIndex) btn.classList.add("current");
+      });
+      document.getElementById("palette-progress").textContent = `${completedCount} / ${QUESTIONS.length}`;
+    }
+
+    /* =====================================================================
+       HIỂN THỊ CÂU HỎI HIỆN TẠI
+    ===================================================================== */
+    function renderCurrentQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      const partNames = {
+        1: "PHẦN I • 4 Lựa Chọn",
+        2: "PHẦN II • Đúng / Sai",
+        3: "PHẦN III • Trả Lời Ngắn"
+      };
+
+      document.getElementById("q-badge-part").textContent = partNames[q.part];
+      document.getElementById("q-badge-topic").textContent = q.topic;
+      document.getElementById("q-badge-score").textContent = `Tối đa ${String(q.maxScore).replace(".", ",")} điểm`;
+      document.getElementById("q-number-heading").textContent = `Câu ${q.id} (${q.partLabel})`;
+      document.getElementById("q-prompt").innerHTML = q.prompt;
+      document.getElementById("q-counter-text").textContent = `Câu ${state.currentIndex + 1} / ${QUESTIONS.length}`;
+
+      const flagBtn = document.getElementById("btn-flag");
+      const isFlagged = state.flags.has(q.id);
+      flagBtn.classList.toggle("flagged", isFlagged);
+      flagBtn.textContent = isFlagged ? "★ Đã đánh dấu xem lại" : "🚩 Đánh dấu xem lại";
+
+      document.getElementById("btn-prev").disabled = state.currentIndex === 0;
+      document.getElementById("btn-next").disabled = state.currentIndex === QUESTIONS.length - 1;
+
+      const area = document.getElementById("q-interactive-area");
+      area.innerHTML = "";
+
+      if (q.part === 1) {
+        const list = document.createElement("div");
+        list.className = "mcq-options";
+        q.options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mcq-option" + (state.answers[q.id] === opt.key ? " selected" : "");
+          btn.innerHTML = `
+            <span class="option-letter">${opt.key}</span>
+            <span class="option-text">${opt.text}</span>
+          `;
+          btn.addEventListener("click", () => {
+            state.answers[q.id] = opt.key;
+            renderCurrentQuestion();
+          });
+          list.appendChild(btn);
+        });
+        area.appendChild(list);
+      } else if (q.part === 2) {
+        const list = document.createElement("div");
+        list.className = "tf-list";
+        const currentAns = state.answers[q.id] || {};
+        q.statements.forEach(st => {
+          const row = document.createElement("div");
+          row.className = "tf-row";
+          const val = currentAns[st.key];
+          row.innerHTML = `
+            <div class="tf-statement">
+              <span class="tf-label">${st.key})</span>${st.text}
+            </div>
+            <div class="tf-buttons">
+              <button type="button" class="tf-btn ${val === true ? "selected-true" : ""}" data-key="${st.key}" data-val="true">ĐÚNG</button>
+              <button type="button" class="tf-btn ${val === false ? "selected-false" : ""}" data-key="${st.key}" data-val="false">SAI</button>
+            </div>
+          `;
+          row.querySelectorAll(".tf-btn").forEach(b => {
+            b.addEventListener("click", () => {
+              if (!state.answers[q.id]) state.answers[q.id] = {};
+              state.answers[q.id][b.dataset.key] = (b.dataset.val === "true");
+              renderCurrentQuestion();
+            });
+          });
+          list.appendChild(row);
+        });
+        area.appendChild(list);
+      } else if (q.part === 3) {
+        const box = document.createElement("div");
+        box.className = "sa-box";
+        const currentVal = state.answers[q.id] || "";
+        box.innerHTML = `
+          <label class="sa-label" for="sa-input-field">Nhập đáp số của bạn:</label>
+          <input type="text" id="sa-input-field" class="sa-input" placeholder="Ví dụ: 12 hoặc 24,4 hoặc 5/2" value="${currentVal.replace(/"/g, "&quot;")}" autocomplete="off" />
+          <div class="sa-hint">💡 Chấp nhận số nguyên, số thập phân (dùng dấu phẩy <b>,</b> hoặc dấu chấm <b>.</b>) hoặc phân số (ví dụ: <b>5/2</b>).</div>
+        `;
+        area.appendChild(box);
+        const input = box.querySelector("#sa-input-field");
+        input.addEventListener("input", () => {
+          state.answers[q.id] = input.value;
+          updatePaletteUI();
+        });
+      }
+
+      renderMath(document.querySelector(".question-card"));
+      updatePaletteUI();
+    }
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderCurrentQuestion();
+      }
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+        renderCurrentQuestion();
+      }
+    });
+
+    document.getElementById("btn-flag").addEventListener("click", () => {
+      const q = QUESTIONS[state.currentIndex];
+      if (state.flags.has(q.id)) state.flags.delete(q.id);
+      else state.flags.add(q.id);
+      renderCurrentQuestion();
+    });
+
+    /* =====================================================================
+       XÁC NHẬN NỘP BÀI AN TOÀN
+    ===================================================================== */
+    function openSubmitModal() {
+      const missing = [];
+      const partial = [];
+      QUESTIONS.forEach(q => {
+        const st = getQuestionStatus(q);
+        if (st === "unanswered") missing.push(`Câu ${q.id}`);
+        else if (st === "partial") partial.push(`Câu ${q.id}`);
+      });
+
+      const body = document.getElementById("modal-body");
+      let html = `<p>Bạn có chắc chắn muốn nộp bài thi ngay bây giờ không? Sau khi nộp, hệ thống sẽ khóa bài làm và tiến hành chấm điểm tự động.</p>`;
+
+      if (missing.length > 0 || partial.length > 0) {
+        html += `<div class="modal-warning-list">`;
+        if (missing.length > 0) {
+          html += `<div>⚠️ Còn <b>${missing.length} câu chưa làm</b>: ${missing.join(", ")}.</div>`;
+        }
+        if (partial.length > 0) {
+          html += `<div style="margin-top:0.35rem;">⚠️ Còn <b>${partial.length} câu Đúng/Sai chưa chọn đủ 4 ý</b>: ${partial.join(", ")}.</div>`;
+        }
+        html += `</div>`;
+      } else {
+        html += `<div style="margin-top:0.85rem; padding:0.85rem 1rem; background:var(--success-bg); color:var(--success); border-radius:10px; font-weight:700;">✅ Tuyệt vời! Bạn đã hoàn thành đầy đủ tất cả 22 câu hỏi.</div>`;
+      }
+
+      body.innerHTML = html;
+      document.getElementById("submit-modal").classList.remove("hidden");
+    }
+
+    document.getElementById("btn-open-submit-top").addEventListener("click", openSubmitModal);
+    document.getElementById("btn-open-submit-side").addEventListener("click", openSubmitModal);
+    document.getElementById("btn-cancel-submit").addEventListener("click", () => {
+      document.getElementById("submit-modal").classList.add("hidden");
+    });
+    document.getElementById("btn-confirm-submit").addEventListener("click", () => {
+      document.getElementById("submit-modal").classList.add("hidden");
+      submitExam();
+    });
+
+    /* =====================================================================
+       CHẤM ĐIỂM CHUẨN CV 7991 & HIỂN THỊ KẾT QUẢ
+    ===================================================================== */
+    function gradeQuestion(q) {
+      const userAns = state.answers[q.id];
+      if (q.part === 1) {
+        const isCorrect = userAns === q.answer;
+        return {
+          score: isCorrect ? 0.25 : 0,
+          status: isCorrect ? "correct" : "wrong",
+          userDisplay: userAns || "Chưa trả lời",
+          correctDisplay: q.answer
+        };
+      }
+      if (q.part === 2) {
+        const obj = userAns || {};
+        let correctCount = 0;
+        const details = q.statements.map(st => {
+          const chosen = obj[st.key];
+          const ok = chosen === st.answer;
+          if (ok) correctCount++;
+          return { key: st.key, text: st.text, chosen, answer: st.answer, ok };
+        });
+        const scoreMap = { 0: 0, 1: 0.1, 2: 0.25, 3: 0.5, 4: 1.0 };
+        const score = scoreMap[correctCount];
+        const status = correctCount === 4 ? "correct" : (correctCount > 0 ? "partial" : "wrong");
+        return { score, status, correctCount, details };
+      }
+      if (q.part === 3) {
+        const num = parseNumericInput(userAns);
+        let isCorrect = false;
+        if (num !== null) {
+          isCorrect = q.acceptedValues.some(val => Math.abs(num - val) <= q.tolerance);
+        }
+        return {
+          score: isCorrect ? 0.5 : 0,
+          status: isCorrect ? "correct" : "wrong",
+          userDisplay: (userAns && userAns.trim()) ? userAns.trim() : "Chưa trả lời",
+          correctDisplay: q.displayAnswer
+        };
+      }
+    }
+
+    let lastReviewData = [];
+
+    function submitExam() {
+      if (state.submitted) return;
+      state.submitted = true;
+      clearInterval(state.timerId);
+
+      const elapsedSeconds = Math.min(
+        EXAM_DURATION_SECONDS,
+        Math.max(1, Math.round((Date.now() - state.startedAt) / 1000))
+      );
+
+      let p1Score = 0, p1Correct = 0;
+      let p2Score = 0, p2StatementsCorrect = 0;
+      let p3Score = 0, p3Correct = 0;
+
+      lastReviewData = QUESTIONS.map(q => {
+        const result = gradeQuestion(q);
+        if (q.part === 1) {
+          p1Score += result.score;
+          if (result.status === "correct") p1Correct++;
+        } else if (q.part === 2) {
+          p2Score += result.score;
+          p2StatementsCorrect += result.correctCount;
+        } else {
+          p3Score += result.score;
+          if (result.status === "correct") p3Correct++;
+        }
+        return { q, result };
+      });
+
+      const totalScore = Math.round((p1Score + p2Score + p3Score) * 100) / 100;
+
+      // Xếp loại học lực tham khảo
+      let rank = "Cần cố gắng thêm";
+      if (totalScore >= 9) rank = "Xuất sắc 🏆";
+      else if (totalScore >= 8) rank = "Giỏi 🌟";
+      else if (totalScore >= 6.5) rank = "Khá 👍";
+      else if (totalScore >= 5) rank = "Đạt yêu cầu ✔";
+
+      document.getElementById("res-student").textContent = "Học sinh: " + state.studentName;
+      document.getElementById("res-class").textContent = "Lớp: " + state.studentClass;
+      document.getElementById("res-school").textContent = "Trường: " + state.studentSchool;
+      document.getElementById("res-teacher").textContent = "GV: " + state.teacherName;
+      document.getElementById("res-time").textContent = "Hoàn thành trong: " + formatTime(elapsedSeconds);
+
+      document.getElementById("res-total-score").textContent = formatScoreVN(totalScore);
+      document.getElementById("res-rank").textContent = `${rank} (Thang 10,0)`;
+
+      document.getElementById("res-p1-score").textContent = `${formatScoreVN(p1Score)} / 3,00`;
+      document.getElementById("res-p1-detail").textContent = `Đúng ${p1Correct} / 12 câu`;
+
+      document.getElementById("res-p2-score").textContent = `${formatScoreVN(p2Score)} / 4,00`;
+      document.getElementById("res-p2-detail").textContent = `Đúng ${p2StatementsCorrect} / 16 ý`;
+
+      document.getElementById("res-p3-score").textContent = `${formatScoreVN(p3Score)} / 3,00`;
+      document.getElementById("res-p3-detail").textContent = `Đúng ${p3Correct} / 6 câu`;
+
+      document.getElementById("res-duration").textContent = formatTime(elapsedSeconds);
+      document.getElementById("res-submit-mode").textContent = state.autoSubmitted ? "Hết giờ – Tự động nộp" : "Nộp bài chủ động";
+
+      document.getElementById("exam-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+
+      renderReviewList("all");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReviewList(filterMode) {
+      const container = document.getElementById("review-container");
+      container.innerHTML = "";
+
+      const filtered = lastReviewData.filter(({ result }) => {
+        if (filterMode === "correct") return result.status === "correct";
+        if (filterMode === "wrong") return result.status !== "correct";
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center; font-size:1.15rem; font-weight:700; color:var(--text-secondary);">Không có câu hỏi nào trong mục lọc này.</div>`;
+        return;
+      }
+
+      filtered.forEach(({ q, result }) => {
+        const item = document.createElement("article");
+        item.className = `review-item ${result.status}`;
+
+        const statusText =
+          result.status === "correct" ? `✔ Đạt +${formatScoreVN(result.score)}đ` :
+          result.status === "partial" ? `◐ Đạt một phần +${formatScoreVN(result.score)}đ (${result.correctCount}/4 ý)` :
+          `✘ 0,00đ`;
+
+        const statusClass =
+          result.status === "correct" ? "status-correct" :
+          result.status === "partial" ? "status-partial" : "status-wrong";
+
+        let answerBlock = "";
+        if (q.part === 1) {
+          const optHtml = q.options.map(o => {
+            let style = "";
+            if (o.key === q.answer) style = "color:var(--success); font-weight:800;";
+            else if (o.key === state.answers[q.id] && o.key !== q.answer) style = "color:var(--danger); text-decoration:line-through;";
+            return `<div style="margin-bottom:0.35rem; ${style}"><b>${o.key}.</b> ${o.text}</div>`;
+          }).join("");
+
+          answerBlock = `
+            <div style="margin-bottom:0.95rem; font-size:1.08rem;">${optHtml}</div>
+            <div class="review-answer-grid">
+              <div class="review-answer-box"><b>Bài làm của bạn:</b> <span style="font-weight:800; color:${result.status === "correct" ? "var(--success)" : "var(--danger)"}">${result.userDisplay}</span></div>
+              <div class="review-answer-box"><b>Đáp án đúng:</b> <span style="font-weight:800; color:var(--success)">${result.correctDisplay}</span></div>
+            </div>
+          `;
+        } else if (q.part === 2) {
+          const rows = result.details.map(d => {
+            const chosenLabel = d.chosen === true ? "Đúng" : (d.chosen === false ? "Sai" : "Chưa chọn");
+            const ansLabel = d.answer ? "Đúng" : "Sai";
+            const badge = d.ok
+              ? `<span style="color:var(--success); font-weight:800;">✔ Đúng</span>`
+              : `<span style="color:var(--danger); font-weight:800;">✘ Sai</span>`;
+            return `
+              <tr>
+                <td><b>${d.key})</b> ${d.text}</td>
+                <td style="text-align:center; font-weight:700;">${chosenLabel}</td>
+                <td style="text-align:center; font-weight:800; color:var(--primary-dark);">${ansLabel}</td>
+                <td style="text-align:center;">${badge}</td>
+              </tr>
+            `;
+          }).join("");
+
+          answerBlock = `
+            <div class="math-table-wrap">
+              <table class="review-tf-table">
+                <thead>
+                  <tr>
+                    <th>Mệnh đề</th>
+                    <th style="text-align:center; width:125px;">Bạn chọn</th>
+                    <th style="text-align:center; width:110px;">Đáp án</th>
+                    <th style="text-align:center; width:105px;">Kết quả</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          `;
+        } else {
+          answerBlock = `
+            <div class="review-answer-grid">
+              <div class="review-answer-box"><b>Đáp số bạn nhập:</b> <span style="font-weight:800; color:${result.status === "correct" ? "var(--success)" : "var(--danger)"}">${result.userDisplay}</span></div>
+              <div class="review-answer-box"><b>Đáp án chuẩn:</b> <span style="font-weight:800; color:var(--success)">${result.correctDisplay}</span></div>
+            </div>
+          `;
+        }
+
+        item.innerHTML = `
+          <div class="review-header">
+            <div class="meta-badges">
+              <span class="badge badge-part">Câu ${q.id}</span>
+              <span class="badge badge-topic">${q.partLabel} • ${q.topic}</span>
+            </div>
+            <span class="review-status ${statusClass}">${statusText}</span>
+          </div>
+          <div class="review-prompt">${q.prompt}</div>
+          ${answerBlock}
+          <div class="review-explanation">
+            <strong>💡 Lời giải chi tiết:</strong> ${q.explanation}
+          </div>
+        `;
+        container.appendChild(item);
+      });
+
+      renderMath(container);
+    }
+
+    document.querySelectorAll(".filter-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        renderReviewList(pill.dataset.filter);
+      });
+    });
+
+    document.getElementById("btn-print").addEventListener("click", () => {
+      // Đảm bảo hiển thị tất cả 22 câu khi in/lưu PDF
+      document.querySelectorAll(".filter-pill").forEach(p => p.classList.toggle("active", p.dataset.filter === "all"));
+      renderReviewList("all");
+      setTimeout(() => window.print(), 250);
+    });
+
+    document.getElementById("btn-retry").addEventListener("click", () => {
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("cover-screen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    /* Render KaTeX cho trang bìa ngay khi thư viện tải xong */
+    window.addEventListener("load", () => {
+      renderMath(document.getElementById("cover-screen"));
+    });
+  </script>
+</body>
+</html>
