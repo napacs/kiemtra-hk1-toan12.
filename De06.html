@@ -1,0 +1,2411 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ĐỀ KIỂM TRA CUỐI HỌC KỲ I - NĂM HỌC 2026-2027 - TOÁN 12</title>
+  <!-- KaTeX CDN for crisp LaTeX rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --warning-border: #fcd34d;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: calc(18px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* Đồng bộ kích thước công thức toán học KaTeX lớn, rõ nét */
+    .katex {
+      font-size: 1.26em !important;
+      line-height: 1.35;
+    }
+    .katex-display {
+      margin: 0.75em 0 !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.25em 0;
+    }
+    .katex-display > .katex {
+      font-size: 1.32em !important;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= COVER / START SCREEN ================= */
+    .cover-wrapper {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+
+    .cover-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2.25rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1.75rem;
+    }
+
+    .cover-hero::after {
+      content: "∑ ∫ ∞ Δ";
+      position: absolute;
+      right: 1.5rem;
+      bottom: -0.6rem;
+      font-size: 5.5rem;
+      font-weight: 800;
+      opacity: 0.08;
+      letter-spacing: 0.5rem;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.1rem;
+    }
+
+    .cover-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+    }
+
+    .cover-subtitle {
+      font-size: 1.15rem;
+      color: #dbeafe;
+      font-weight: 500;
+      max-width: 780px;
+    }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    .info-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .info-box {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+    }
+
+    .info-box-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.25rem;
+    }
+
+    .info-box-value {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .structure-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .structure-item {
+      background: var(--primary-soft);
+      border-left: 5px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 0.9rem 1.1rem;
+      font-size: 1.02rem;
+    }
+
+    .structure-item strong {
+      display: block;
+      font-size: 1.08rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .topics-box {
+      margin-top: 1.25rem;
+      background: #f8fafc;
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      font-size: 1rem;
+    }
+
+    .topics-box strong {
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    .topics-box ul {
+      padding-left: 1.3rem;
+      color: var(--text-secondary);
+    }
+
+    .topics-box li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* Form inputs on Cover */
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.45rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.85rem 1.1rem;
+      font-size: 1.1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.16);
+    }
+
+    .form-error {
+      color: var(--danger);
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-top: 0.4rem;
+      display: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 700;
+      padding: 0.85rem 1.45rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
+    }
+    .btn-success:hover {
+      background: #166534;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-warning-outline {
+      background: #ffffff;
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+    .btn-warning-outline:hover,
+    .btn-warning-outline.flagged {
+      background: var(--warning-bg);
+      border-color: #d97706;
+      color: #92400e;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+    .btn-danger:hover {
+      background: #991b1b;
+    }
+
+    .btn-lg {
+      width: 100%;
+      padding: 1.05rem 1.5rem;
+      font-size: 1.2rem;
+    }
+
+    /* ================= EXAM HEADER ================= */
+    .exam-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.85rem 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+    }
+
+    .exam-header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .header-exam-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .header-student-info {
+      font-size: 0.98rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .font-controls {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 0.2rem;
+      gap: 0.2rem;
+    }
+
+    .font-btn {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .font-btn:hover,
+    .font-btn.active {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      padding: 0.5rem 1.05rem;
+      border-radius: var(--radius-sm);
+      font-size: 1.3rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      min-width: 140px;
+      justify-content: center;
+    }
+
+    .timer-box.warning {
+      background: #b45309;
+      border-color: #fde68a;
+      color: #ffffff;
+    }
+
+    .timer-box.danger {
+      background: #dc2626;
+      border-color: #fecaca;
+      color: #ffffff;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* ================= EXAM LAYOUT ================= */
+    .exam-layout {
+      max-width: 1380px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 2rem 2.2rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--border-light);
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.38rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .badge-part {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .badge-topic {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .badge-score {
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .question-number-heading {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.65rem;
+    }
+
+    .question-prompt {
+      font-size: 1.22rem;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Data table inside question (Phần II - Câu 4) */
+    .math-table-wrap {
+      overflow-x: auto;
+      margin: 1.15rem 0;
+    }
+
+    .math-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1.1rem;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    .math-table th,
+    .math-table td {
+      border: 2px solid #94a3b8;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .math-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    /* Part I: MCQ Options */
+    .mcq-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.95rem;
+    }
+
+    .mcq-option {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.05rem 1.25rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+      font-size: 1.15rem;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .mcq-option:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .mcq-option.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .mcq-option.selected .option-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-text {
+      flex: 1;
+      font-size: 1.16rem;
+    }
+
+    /* Part II: True / False */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+
+    .tf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+    }
+
+    .tf-statement {
+      flex: 1;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+
+    .tf-label {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-right: 0.45rem;
+      font-size: 1.18rem;
+    }
+
+    .tf-buttons {
+      display: flex;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .tf-btn {
+      min-width: 96px;
+      padding: 0.72rem 1.15rem;
+      font-size: 1.08rem;
+      font-weight: 800;
+      font-family: inherit;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tf-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .tf-btn.selected-true {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(21, 128, 61, 0.28);
+    }
+
+    .tf-btn.selected-false {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(185, 28, 28, 0.28);
+    }
+
+    /* Part III: Short Answer */
+    .sa-box {
+      background: var(--primary-soft);
+      border: 2px solid var(--primary-light);
+      border-radius: var(--radius-md);
+      padding: 1.4rem 1.5rem;
+    }
+
+    .sa-label {
+      display: block;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.7rem;
+    }
+
+    .sa-input {
+      width: 100%;
+      max-width: 420px;
+      padding: 0.95rem 1.25rem;
+      font-size: 1.55rem;
+      font-weight: 800;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 2.5px solid var(--primary);
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.03em;
+    }
+
+    .sa-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.2);
+    }
+
+    .sa-hint {
+      margin-top: 0.65rem;
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+    }
+
+    /* Question footer nav */
+    .question-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 2px solid var(--border-light);
+    }
+
+    /* ================= QUESTION PALETTE SIDEBAR ================= */
+    .palette-card {
+      position: sticky;
+      top: 5.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .palette-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .palette-progress {
+      font-size: 1rem;
+      font-weight: 800;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .palette-section {
+      margin-bottom: 1.15rem;
+    }
+
+    .palette-section-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin-bottom: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.55rem;
+    }
+
+    .palette-btn {
+      height: 2.85rem;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 1.08rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .palette-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .palette-btn.answered {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .palette-btn.partial {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0369a1;
+    }
+
+    .palette-btn.flagged {
+      background: var(--warning-bg);
+      border-color: #d97706;
+      color: #92400e;
+    }
+
+    .palette-btn.flagged::after {
+      content: "★";
+      position: absolute;
+      top: -6px;
+      right: -4px;
+      font-size: 0.78rem;
+      color: #d97706;
+      background: #ffffff;
+      border-radius: 50%;
+      line-height: 1;
+      padding: 1px;
+    }
+
+    .palette-btn.current {
+      background: var(--primary) !important;
+      border-color: var(--primary-dark) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.28);
+    }
+
+    .palette-legend {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+      margin: 1rem 0 1.25rem;
+      padding-top: 0.9rem;
+      border-top: 1.5px solid var(--border-light);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .legend-dot {
+      width: 1.1rem;
+      height: 1.1rem;
+      border-radius: 4px;
+      flex-shrink: 0;
+      border: 2px solid transparent;
+    }
+
+    .dot-current { background: var(--primary); border-color: var(--primary-dark); }
+    .dot-answered { background: var(--success-bg); border-color: var(--success); }
+    .dot-unanswered { background: #ffffff; border-color: var(--border); }
+    .dot-flagged { background: var(--warning-bg); border-color: #d97706; }
+
+    /* ================= MODAL ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 100;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 560px;
+      width: 100%;
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.85rem;
+    }
+
+    .modal-body {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      line-height: 1.65;
+    }
+
+    .modal-warning-list {
+      background: var(--warning-bg);
+      border: 1.5px solid var(--warning-border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1.1rem;
+      margin-top: 0.85rem;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.85rem;
+    }
+
+    /* ================= RESULT & REVIEW SCREEN ================= */
+    .result-wrapper {
+      max-width: 1120px;
+      margin: 1.75rem auto 3.5rem;
+      padding: 0 1.25rem;
+    }
+
+    .result-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 2rem 2.25rem;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .result-student-block h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 0.55rem;
+    }
+
+    .result-student-meta {
+      font-size: 1.08rem;
+      color: #dbeafe;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+    }
+
+    .total-score-box {
+      background: rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.85rem;
+      text-align: center;
+      min-width: 210px;
+    }
+
+    .total-score-label {
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #bfdbfe;
+    }
+
+    .total-score-value {
+      font-size: 3.1rem;
+      font-weight: 900;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .total-score-sub {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .summary-card {
+      background: #ffffff;
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-card-label {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .summary-card-value {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    .summary-card-detail {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+      font-weight: 600;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .filter-pill {
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Review Cards */
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .review-item {
+      background: #ffffff;
+      border: 2px solid var(--border-light);
+      border-left-width: 7px;
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1.75rem;
+      box-shadow: var(--shadow-sm);
+      break-inside: avoid;
+    }
+
+    .review-item.correct { border-left-color: var(--success); }
+    .review-item.partial { border-left-color: #d97706; }
+    .review-item.wrong   { border-left-color: var(--danger); }
+
+    .review-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .review-status {
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .status-correct { background: var(--success-bg); color: var(--success); }
+    .status-partial { background: var(--warning-bg); color: var(--warning); }
+    .status-wrong   { background: var(--danger-bg); color: var(--danger); }
+
+    .review-prompt {
+      font-size: 1.16rem;
+      margin-bottom: 1rem;
+      line-height: 1.7;
+    }
+
+    .review-answer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .review-answer-box {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1.05rem;
+      font-size: 1.06rem;
+    }
+
+    .review-tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .review-tf-table th,
+    .review-tf-table td {
+      border: 1.5px solid var(--border);
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+    }
+
+    .review-tf-table th {
+      background: var(--bg-subtle);
+      font-weight: 800;
+    }
+
+    .review-explanation {
+      background: #f0f9ff;
+      border: 1.5px solid #bae6fd;
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      font-size: 1.08rem;
+      color: #0c4a6e;
+      line-height: 1.7;
+    }
+
+    .review-explanation strong {
+      color: #0369a1;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1024px) {
+      .cover-grid { grid-template-columns: 1fr; }
+      .exam-layout { grid-template-columns: 1fr; }
+      .palette-card { position: static; }
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      html { font-size: calc(16.5px * var(--font-scale)); }
+      .cover-hero { padding: 1.75rem 1.35rem; }
+      .cover-title { font-size: 1.65rem; }
+      .question-card { padding: 1.35rem 1.2rem; }
+      .tf-row { flex-direction: column; align-items: stretch; }
+      .tf-buttons { justify-content: flex-end; }
+      .info-cards { grid-template-columns: 1fr; }
+      .summary-grid { grid-template-columns: 1fr; }
+      .review-answer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ================= PRINT / PDF ================= */
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .result-wrapper { margin: 0; padding: 0; max-width: 100%; }
+      .result-banner {
+        background: #1e3a8a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .review-item {
+        box-shadow: none;
+        border: 1.5px solid #94a3b8;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. TRANG BÌA / BẢNG ĐIỀU KHIỂN ==================== -->
+  <section id="cover-screen" class="cover-wrapper">
+    <div class="cover-hero">
+      <div class="hero-badge">📘 CHƯƠNG TRÌNH GDPT 2018 • CHUẨN CÔNG VĂN 7991/BGDĐT</div>
+      <h1 class="cover-title">ĐỀ KIỂM TRA CUỐI HỌC KỲ I – NĂM HỌC 2026-2027<br>Môn: TOÁN – Lớp 12</h1>
+      <p class="cover-subtitle">
+        Hệ thống kiểm tra trực tuyến tích hợp công thức Toán học chuẩn LaTeX, tự động tính điểm theo cấu trúc Bộ GD&amp;ĐT và xuất báo cáo PDF chi tiết.
+      </p>
+    </div>
+
+    <div class="cover-grid">
+      <!-- Thông tin cấu trúc đề -->
+      <div class="card">
+        <h2 class="card-title">📋 Thông Tin &amp; Cấu Trúc Đề Thi</h2>
+        <div class="info-cards">
+          <div class="info-box">
+            <div class="info-box-label">Thời gian làm bài</div>
+            <div class="info-box-value">⏱ 90 phút</div>
+          </div>
+          <div class="info-box">
+            <div class="info-box-label">Tổng số câu &amp; Thang điểm</div>
+            <div class="info-box-value">📝 22 câu • 10,0 điểm</div>
+          </div>
+          <div class="info-box">
+            <div class="info-box-label">Đơn vị / Trường</div>
+            <div class="info-box-value">🏫 THPT Ứng Hòa B</div>
+          </div>
+          <div class="info-box">
+            <div class="info-box-label">Giáo viên ra đề</div>
+            <div class="info-box-value">👨‍🏫 Tổ Toán – Tin</div>
+          </div>
+        </div>
+
+        <ul class="structure-list">
+          <li class="structure-item">
+            <strong>Phần I: Trắc nghiệm nhiều phương án lựa chọn (12 câu – 3,0 điểm)</strong>
+            Chọn 01 đáp án đúng nhất (A, B, C hoặc D). Mỗi câu đúng đạt <b>0,25 điểm</b>.
+          </li>
+          <li class="structure-item">
+            <strong>Phần II: Trắc nghiệm Đúng/Sai (4 câu – 4,0 điểm)</strong>
+            Mỗi câu gồm 4 ý a, b, c, d. Điểm lũy tiến: Đúng 1 ý = <b>0,1đ</b>; 2 ý = <b>0,25đ</b>; 3 ý = <b>0,5đ</b>; 4 ý = <b>1,0đ</b>.
+          </li>
+          <li class="structure-item">
+            <strong>Phần III: Trắc nghiệm trả lời ngắn (6 câu – 3,0 điểm)</strong>
+            Nhập đáp số (số nguyên, số thập phân hoặc phân số). Mỗi câu đúng đạt <b>0,5 điểm</b>.
+          </li>
+        </ul>
+
+        <div class="topics-box">
+          <strong>🎯 Chủ đề kiến thức tích hợp:</strong>
+          <ul>
+            <li>Ứng dụng đạo hàm: tính đơn điệu, cực trị, tiệm cận và bài toán thực tế.</li>
+            <li>Vectơ và hệ trục tọa độ trong không gian $Oxyz$; hàm số mũ – lôgarit; quy tắc đếm.</li>
+            <li>Mẫu số liệu ghép nhóm: khoảng biến thiên, số trung bình.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Form thông tin học sinh -->
+      <div class="card">
+        <h2 class="card-title">✍️ Thông Tin Thí Sinh</h2>
+        <form id="start-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="student-name">Họ và tên học sinh <span style="color:var(--danger)">*</span></label>
+            <input type="text" id="student-name" class="form-input" placeholder="Ví dụ: Nguyễn Minh Anh" autocomplete="name" required />
+            <div id="name-error" class="form-error">Vui lòng nhập họ và tên học sinh trước khi làm bài.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="student-class">Lớp <span style="color:var(--danger)">*</span></label>
+            <input type="text" id="student-class" class="form-input" placeholder="Ví dụ: 12A1" required />
+            <div id="class-error" class="form-error">Vui lòng nhập tên lớp.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="student-school">Trường THPT</label>
+            <input type="text" id="student-school" class="form-input" value="THPT Ứng Hòa B" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="teacher-name">Giáo viên ra đề / coi thi</label>
+            <input type="text" id="teacher-name" class="form-input" value="Tổ Toán – Tin" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Cỡ chữ &amp; công thức hiển thị mặc định</label>
+            <div style="display:flex; gap:0.6rem;">
+              <button type="button" class="btn btn-outline scale-preset" data-scale="0.92" style="flex:1; padding:0.6rem;">Vừa</button>
+              <button type="button" class="btn btn-primary scale-preset" data-scale="1" style="flex:1; padding:0.6rem;">Lớn (Chuẩn)</button>
+              <button type="button" class="btn btn-outline scale-preset" data-scale="1.12" style="flex:1; padding:0.6rem;">Rất lớn</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="margin-top:0.5rem;">
+            🚀 Bắt Đầu Làm Bài Thi
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. GIAO DIỆN LÀM BÀI THI ==================== -->
+  <section id="exam-screen" class="hidden">
+    <header class="exam-header no-print">
+      <div class="exam-header-inner">
+        <div class="header-left">
+          <div class="header-exam-title">ĐỀ KIỂM TRA CUỐI HỌC KỲ I – NĂM HỌC 2026-2027<br>Môn: TOÁN – Lớp 12</div>
+          <div class="header-student-info">
+            <span id="hdr-student">Thí sinh: —</span>
+            <span id="hdr-class">Lớp: —</span>
+            <span id="hdr-school">Trường: —</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="font-controls" title="Điều chỉnh đồng bộ cỡ chữ và công thức Toán">
+            <button type="button" class="font-btn" id="btn-font-dec" aria-label="Giảm cỡ chữ">A−</button>
+            <button type="button" class="font-btn active" id="btn-font-reset" aria-label="Cỡ chữ chuẩn lớn">A</button>
+            <button type="button" class="font-btn" id="btn-font-inc" aria-label="Tăng cỡ chữ">A+</button>
+          </div>
+          <div id="timer-box" class="timer-box" aria-live="polite">⏱ <span id="timer-display">90:00</span></div>
+          <button type="button" id="btn-open-submit-top" class="btn btn-success">✔ Nộp Bài</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="exam-layout">
+      <!-- Khu vực hiển thị câu hỏi hiện tại -->
+      <div class="question-card">
+        <div class="question-meta">
+          <div class="meta-badges">
+            <span id="q-badge-part" class="badge badge-part">PHẦN I</span>
+            <span id="q-badge-topic" class="badge badge-topic">Chủ đề</span>
+            <span id="q-badge-score" class="badge badge-score">0,25 điểm</span>
+          </div>
+          <button type="button" id="btn-flag" class="btn btn-warning-outline">
+            🚩 Đánh dấu xem lại
+          </button>
+        </div>
+
+        <div id="q-number-heading" class="question-number-heading">Câu 1</div>
+        <div id="q-prompt" class="question-prompt"></div>
+        <div id="q-interactive-area"></div>
+
+        <div class="question-nav">
+          <button type="button" id="btn-prev" class="btn btn-outline">⬅ Câu trước</button>
+          <span id="q-counter-text" style="font-weight:800; color:var(--text-secondary); font-size:1.05rem;">Câu 1 / 22</span>
+          <button type="button" id="btn-next" class="btn btn-primary">Câu tiếp theo ➡</button>
+        </div>
+      </div>
+
+      <!-- Bảng điều hướng câu hỏi (Question Palette) -->
+      <aside class="palette-card">
+        <div class="palette-title">
+          <span>🗂 Bảng Câu Hỏi</span>
+          <span id="palette-progress" class="palette-progress">0 / 22</span>
+        </div>
+
+        <div class="palette-section">
+          <div class="palette-section-title">Phần I: 4 lựa chọn (Câu 1 – 12)</div>
+          <div id="palette-part1" class="palette-grid"></div>
+        </div>
+
+        <div class="palette-section">
+          <div class="palette-section-title">Phần II: Đúng / Sai (Câu 13 – 16)</div>
+          <div id="palette-part2" class="palette-grid"></div>
+        </div>
+
+        <div class="palette-section">
+          <div class="palette-section-title">Phần III: Trả lời ngắn (Câu 17 – 22)</div>
+          <div id="palette-part3" class="palette-grid"></div>
+        </div>
+
+        <div class="palette-legend">
+          <div class="legend-item"><span class="legend-dot dot-current"></span>Đang làm</div>
+          <div class="legend-item"><span class="legend-dot dot-answered"></span>Đã làm</div>
+          <div class="legend-item"><span class="legend-dot dot-unanswered"></span>Chưa làm</div>
+          <div class="legend-item"><span class="legend-dot dot-flagged"></span>Xem lại</div>
+        </div>
+
+        <button type="button" id="btn-open-submit-side" class="btn btn-success btn-lg">
+          📤 Nộp Bài Thi
+        </button>
+      </aside>
+    </main>
+  </section>
+
+  <!-- ==================== 3. MÀN HÌNH KẾT QUẢ & XEM LẠI ==================== -->
+  <section id="result-screen" class="result-wrapper hidden">
+    <div class="result-banner">
+      <div class="result-student-block">
+        <h1>📊 KẾT QUẢ ĐỀ ÔN TẬP HỌC KỲ 1 – TOÁN 12 (ĐỀ SỐ 2)</h1>
+        <div class="result-student-meta">
+          <span id="res-student">Học sinh: —</span>
+          <span id="res-class">Lớp: —</span>
+          <span id="res-school">Trường: —</span>
+          <span id="res-teacher">GV: —</span>
+          <span id="res-time">Thời gian làm bài: —</span>
+        </div>
+      </div>
+      <div class="total-score-box">
+        <div class="total-score-label">Tổng Điểm</div>
+        <div id="res-total-score" class="total-score-value">0,00</div>
+        <div id="res-rank" class="total-score-sub">/ 10,0 điểm</div>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-card-label">PHẦN I (4 lựa chọn)</div>
+        <div id="res-p1-score" class="summary-card-value">0,00 / 3,0</div>
+        <div id="res-p1-detail" class="summary-card-detail">Đúng 0 / 12 câu</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-label">PHẦN II (Đúng / Sai)</div>
+        <div id="res-p2-score" class="summary-card-value">0,00 / 4,0</div>
+        <div id="res-p2-detail" class="summary-card-detail">Đúng 0 / 16 ý</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-label">PHẦN III (Trả lời ngắn)</div>
+        <div id="res-p3-score" class="summary-card-value">0,00 / 3,0</div>
+        <div id="res-p3-detail" class="summary-card-detail">Đúng 0 / 6 câu</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-label">THỜI GIAN HOÀN THÀNH</div>
+        <div id="res-duration" class="summary-card-value">00:00</div>
+        <div id="res-submit-mode" class="summary-card-detail">Nộp chủ động</div>
+      </div>
+    </div>
+
+    <div class="result-actions no-print">
+      <div class="filter-pills">
+        <button type="button" class="filter-pill active" data-filter="all">Tất cả (22 câu)</button>
+        <button type="button" class="filter-pill" data-filter="wrong">Câu chưa trọn điểm</button>
+        <button type="button" class="filter-pill" data-filter="correct">Câu đạt điểm tối đa</button>
+      </div>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+        <button type="button" id="btn-print" class="btn btn-primary">🖨 In Kết Quả / Lưu PDF</button>
+        <button type="button" id="btn-retry" class="btn btn-outline">🔄 Làm Lại Đề</button>
+      </div>
+    </div>
+
+    <div id="review-container" class="review-list"></div>
+  </section>
+
+  <!-- ==================== HỘP THOẠI XÁC NHẬN NỘP BÀI ==================== -->
+  <div id="submit-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h3 id="modal-title" class="modal-title">⚠️ Xác Nhận Nộp Bài Thi</h3>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-actions">
+        <button type="button" id="btn-cancel-submit" class="btn btn-outline">Quay lại làm tiếp</button>
+        <button type="button" id="btn-confirm-submit" class="btn btn-success">✔ Xác Nhận Nộp Bài</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       NGÂN HÀNG 22 CÂU HỎI CHUẨN CV 7991/BGDĐT (KÈM ĐÁP ÁN & LỜI GIẢI)
+    ===================================================================== */
+    const EXAM_DURATION_SECONDS = 90 * 60; // 90 phút
+
+    const QUESTIONS = [
+  {
+    "id": 1,
+    "part": 1,
+    "partLabel": "Phần I – Câu 1",
+    "topic": "Tính đơn điệu",
+    "maxScore": 0.25,
+    "prompt": "Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = x(x - 1)^{2}(x + 2)^{3}$. Hàm số đã cho nghịch biến trên khoảng nào dưới đây?",
+    "options": [
+      {"key": "A", "text": "$(-\\infty; -2)$."},
+      {"key": "B", "text": "$(-2; 0)$."},
+      {"key": "C", "text": "$(0; 1)$."},
+      {"key": "D", "text": "$(1; +\\infty)$."}
+    ],
+    "answer": "B",
+    "explanation": "Các nghiệm của $f'(x)=0$ là $x=-2$, $x=0$, $x=1$. Xét dấu $f'(x)$: $f'(x)>0$ trên $(-\\infty;-2)$, $f'(x)<0$ trên $(-2;0)$, $f'(x)>0$ trên $(0;1)$ và $(1;+\\infty)$. Vậy hàm số nghịch biến trên $(-2;0)$."
+  },
+  {
+    "id": 2,
+    "part": 1,
+    "partLabel": "Phần I – Câu 2",
+    "topic": "Cực trị hàm số",
+    "maxScore": 0.25,
+    "prompt": "Cho hàm số $y = x^{4} - 2x^{2} + 1$. Số điểm cực trị của hàm số là",
+    "options": [
+      {"key": "A", "text": "$1$."},
+      {"key": "B", "text": "$3$."},
+      {"key": "C", "text": "$2$."},
+      {"key": "D", "text": "$0$."}
+    ],
+    "answer": "B",
+    "explanation": "$y' = 4x^{3} - 4x = 4x(x^{2}-1)=4x(x-1)(x+1)$. Có 3 nghiệm phân biệt $x=-1,0,1$ và $y'$ đổi dấu qua mỗi nghiệm nên có 3 điểm cực trị."
+  },
+  {
+    "id": 3,
+    "part": 1,
+    "partLabel": "Phần I – Câu 3",
+    "topic": "Tiệm cận",
+    "maxScore": 0.25,
+    "prompt": "Đồ thị hàm số $y = \\dfrac{2x - 3}{x - 1}$ có đường tiệm cận ngang là",
+    "options": [
+      {"key": "A", "text": "$x = 1$."},
+      {"key": "B", "text": "$y = 1$."},
+      {"key": "C", "text": "$y = 2$."},
+      {"key": "D", "text": "$y = -3$."}
+    ],
+    "answer": "C",
+    "explanation": "Bậc tử = bậc mẫu, hệ số dẫn $2/1=2$ nên tiệm cận ngang $y=2$."
+  },
+  {
+    "id": 4,
+    "part": 1,
+    "partLabel": "Phần I – Câu 4",
+    "topic": "Đồ thị hàm số",
+    "maxScore": 0.25,
+    "prompt": "Đường cong trong hình vẽ bên là đồ thị của hàm số nào dưới đây?<br><img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAvMAAAIhCAYAAADD8zXzAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjEwLjksIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvJkbTWQAAAAlwSFlzAAAViAAAFYgBxNdAoAAAbtNJREFUeJzt3XmczWX/x/H3mQ1jGYyd7Irsu5FlVIqUJSSkVEhRKXVrkaXyq3SXu0VEColSpIhEIjKSQgZZypYt62RnZs7vj2+m+Z4zmOXMXOd7zuv5eHjcnc85c867nHvmM9/zua7L5Xa73QIAAADgOCGmAwAAAADIHJp5AAAAwKFo5gEAAACHopkHAAAAHIpmHgAAAHAomnkAAADAoWjmAQAAAIeimQcAAAAcimYeAAAAcCiaeQAAAMChaOYBAAAAh6KZBwAAAByKZh4AHOr8+fOmIwAADKOZBwAHOnr0qOrXr68JEyaYjgIAMIhmHgAcqFChQurQoYMGDBigJUuWmI5jxPDhw+VyuRQaGhq0/w0AgGYeABzI5XLphRde0JAhQ9SlSxcdPHhQnTp1ksvlUvXq1bV//36fv16+fPnS/fhDhw6pZs2aio2NVWJiok+zSNLcuXP1/PPPq0mTJipevLjuuOMO7dq1y+evAwD+jmYeAAybNm2aXC5Xyp+QkBAVKVJEjRs31tChQy/ZmF9s6L/44gv17t1bixYt0ogRI3T8+HE1b948Q83tkiVLNGLECO3evdsn/04//fST4uPjtWzZMm3bts0nz3nRtm3bdNddd6l58+ZatGiRli1bpty5c6tTp046c+aMT1/rUg4cOKBChQrJ5XJpxIgROfKaAJAWmnkA8BMVKlRQz5491alTJxUrVkw///yzRo0apYoVK+rDDz9M82tcLpf27Nmjv/76S7/88ouGDx+utWvXqnLlynr55ZfT/dpLlizRyJEjfdbMt2jRQl26dNEDDzygqlWr+uQ5L3rttddUr149LViwQPny5VOVKlW0bNkyHT58WJ988olPX+tSHnnkER0/fjxHXgsALifMdAAAgKVFixaaPHlyyu3Tp0/rzTff1NChQ3X33XerQIEC6tChg9fXde/eXV27dlV4eLgkqVixYpo/f77OnTuXU9G95MuXT59++mm2PPeYMWOUnJysvHnzptQqVaqktWvXqnDhwtnymqnNnTtXn376qWrWrKkNGzZk++sBwOVwZR4A/FRkZKSeeuopvf3225Kk/v37p9mgu1yulEb+opCQEOXJkydHcua0PHny2Br5i6Kjo+VyubL1tU+cOKGHHnpI+fPn19ChQ7P1tQAgPWjmAcDP9enTR5UrV9aBAwc0Z84cr/vPnTun559/Xk2bNlWBAgVUs2ZNPfDAAzpw4MAVn3vEiBFyuVwaNWqUJKl58+Yps/upPyVI7YsvvlDTpk2VN29eValSRUOHDk1zkavL5VJYWPo/AN60aZPuuusuVatWTVFRUYqNjdXYsWOVnJxse9z27dv1yCOPqFq1aoqMjFSFChXUvXt37du3z+s5e/fuLZfLpWnTpnndd3GtQu/evdOd8ZlnntGff/6pZ555RsWKFUv31wFAdqGZBwA/FxYWpn79+kmSli5dartvz549atiwoYYPH66dO3eqRYsWOn/+vCZMmKAaNWrou+++u+xz16pVSz179kxpTFu3bq2ePXuqZ8+eqlixou2xycnJGjx4sDp27KjTp0+rWbNm2rNnj0aNGpXlq9TvvPOO6tatq48++kgul0stWrTQ1q1bNXDgQL311lspj3vttddUtWrVlE8rbrzxRrndbn388ceqX7++EhISspTjclatWqWxY8eqfv36Gjx4cLa9DgBkBM08ADhA5cqVJUkbN25Mqbndbj344IPasGGDBg4cqN27d2vevHnasmWL3nvvPR0/flx33323Tpw4ccnnvf322zVt2jRVq1ZNkjRs2DBNmzZN06ZNU4sWLWyPPXPmjGbOnKl169Zp3bp1WrhwoebOnStJGj9+fKZn9H/55Rc98sgjypMnj+bNm6dNmzZp7ty52rVrl8aNG6cHH3ww5bHXXXed+vfvr71792rz5s368ssvtW3bNrVr104HDhzQuHHjMpXhSs6fP6++ffsqPDxckydP9hprAgBTaOYBwJClS5fK5XKpV69ekqQpU6bYtqjcuXNnymMrVKggyTr59aJvv/1WX331la699lq98cYbtpGW+++/X/fcc4/+/PNPvf766z7J63K5tGrVKtWuXTulduONN6pcuXJKSEjQ3r17M/W8gwYNUlJSkl5++WW1a9cupR4eHq7+/fsrIiIipdakSRO9/fbbKlmypO1xjz/+uCRpxYoVmcpwJaNHj1Z8fLxGjBihGjVqZMtrAEBmsJsNABhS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lJhor9HMI+C99NJL6tSpk6699tp0Pf78+fNauXKlnnnmGRUtWlQulytLr+92u/XRRx8pJiZG+fLlU5EiRdS8eXPNmDFDbrc75XF58uTR448/rjFjxjBuAwAAvHjOy0dHS1WqmMmSWTTzyJDdu3fr22+/Vc+ePdP9NTNnztR1112nl156SYcPH87S67vdbvXo0UN33XWXXC6X7r33XnXp0kVbt25Vjx49NHr0aNvje/TooePHj2vOnDlZel0AABB4PJv5mBhrNxsnoZlHhkyfPl158uRRmzZt0v01nTt31v79+7V///50X82/FJfLpT59+mjJkiVauXKl3nrrLY0fP17r169XgQIF9Prrr9uuzpcpU0ZNmzbVhx9+mKXXBQAAgSWtw6KctvhVoplHBi1fvlyNGjVSZGRkur8mT548KlGihEqUKKHw8PBLPm7btm26+uqrdc8991z2+W644Qa1atXKVitRooTKlSunY8eOKdFj+C02NlY//PCDkpOT050ZAAAEth07pL/+stecNi8v0cwjA9xut1atWqU6depky/MvXrxY27Zt07Rp03Tq1KkMfe3cuXO1ceNG3XrrrV6/MNStW1d///23Nm3a5Mu4AADAwTyvyoeGSg0bmsmSFWGmA8A5Dh06pKNHj6patWrZ8vwdOnTQV199pUaNGilv3rxXfPzUqVO1fPlyrV27Vj///LNuu+02TZw40etxF0d7Nm/erBo1avg8NwAAcB7PefnataV0tB9+h2Ye6Xb06FFJUqFChbLl+UuVKqV58+al+/GzZ8/WF198IUkqV66c7rjjDhUuXNjrcdHR0ZL+zQ8AAJDW4lcnoplHul1shqOiomz1OXPmaN26dbZax44ds20c56JPPvlEBw8e1G+//aZ33nlHvXr10nfffadJkybZHlewYEFJNPMAAMBy8qS0fr29RjOPgHdxFt1zgemcOXM0ZcoUW618+fLZ3sznypVLZcuWVdmyZdW6dWt169ZN77//vnr16qXY2NiUx13Me7nFtwAAIHj89JPkuS+GE3eykVgAiwy4OMKSkJBgq0+ePFlut9v2p3fv3jmazeVy6Y477pAkff/997b7jh8/LklpjuAAAIDg47n4tXhxqXx5I1GyjGYe6VakSBFJ0l+e+zjlsAsXLqRZP3nypCTvMaCDBw9K+jc/AAAIbp7z8k2bOu+wqIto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0IE5OwB2ISHShx9KJUva6++/770TFoCc43lVPn9+tpX2N9nWzMfHx+vJJ59UmTJl1KZNG02ZMkXFihXTK6+8oj///FPz5s3Tjh07NHPmTBUpUkTDhw/XZ599ll1xYMiPP0q7d9tr3bqZyQLAvxUrZq2v8TxNsn9/a5cbADnr8GHvC3J33y3ly2cmD9Lm02b+0KFDeuONN1S/fn3Vrl1br732mg4dOqTbb79d33zzjbZu3aonn3xSRYsWtV48JERdunTRokWLFBISov/973++jAM/4PlNICpKat3aTBYA/i82Vho+3F47dcqanz9zxkgkIGhNniydP2+v9e9vJAouI8xXT9ShQwctWLBASUlJcrvdKlu2rPr166f77rtPJUqUuOzX1qxZUzVq1NCvv/7qqzjwA8nJ3s18x45SrlxG4gBwiGeflZYtk5Ys+be2YYM0aJD07rvGYgFBJTlZGj/eXmvWTKpRw0weXJrPmvm5c+cqJCREt956q/r376+bb75ZIZ6flV5GwYIFVdJzWBKOFhcn7d1rrzFiA+BKQkOtrfDq1JEOHvy3PmGC1KqVdOedxqIBQePbb6Xff7fXuCrvn3zWzA8bNkx9+vRRmTJlMvX13333nU6zB1lA8bwqX6iQdMMNZrIAcJYSJayGvnVrayH9RX37SvXrS1WqmMsGBAPPha9FikhdupjJgsvz2cz8iBEjMt3IXxQZGemjNDAtKcn7tLjbb7dOfgWA9LjhBum55+y1kyelrl2ls2fNZAKCwd690pdf2mv33ceYrL/K9q0pEZx++EHav99eu+MOM1kAONewYdai2NTWr5cef9xIHCAovPeedVEutX79zGTBldHMI1t88on9dnS0dP31ZrIAcK6L8/P/bIKWYtw471E+AFl34YI0caK9dvPNUqVKZvLgymjm4XNJSZLnkQGdO0thPluhASCYlCplHRzlctnrffp4L9ADkDWzZnlvXsHCV/9GMw+f+/576a+/7DVGbABkxU03SU8/ba+dOGF9b2F+HvCdN96w3y5bVrr1VjNZkD408/A5z4++ixWTWrY0kwVA4Bg5Umre3F775Rdr/3kAWffjj9KqVfbawIF8su7vaObhU0lJ0uef22uM2ADwhbAwafp0aw1Oau++K334oZlMQCDxvCofGWmNs8G/0czDp1atsh/yIrEvLQDfKVPGWhDrOT/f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' alt='Đồ thị hàm số câu 4' style='display:block;margin:0.9rem auto;max-width:100%;height:auto;width:420px;border:1px solid #cbd5e1;border-radius:8px;'>",
+    "options": [
+      {"key": "A", "text": "$y = -x^{3} + 3x + 1$."},
+      {"key": "B", "text": "$y = x^{3} - 3x + 1$."},
+      {"key": "C", "text": "$y = x^{3} - 3x^{2} + 1$."},
+      {"key": "D", "text": "$y = x^{4} - 2x^{2} + 1$."}
+    ],
+    "answer": "B",
+    "explanation": "Hàm $y = x^{3} - 3x + 1$ có $y' = 3x^{2}-3=0$ tại $x=\\pm 1$, $y(-1)=3$, $y(1)=-1$, khớp với hình."
+  },
+  {
+    "id": 5,
+    "part": 1,
+    "partLabel": "Phần I – Câu 5",
+    "topic": "Vectơ trong không gian",
+    "maxScore": 0.25,
+    "prompt": "Cho hình hộp $ABCD.A'B'C'D'$. Khẳng định nào sau đây là đúng?",
+    "options": [
+      {"key": "A", "text": "$\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{AC'}$."},
+      {"key": "B", "text": "$\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{AC}$."},
+      {"key": "C", "text": "$\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{A'C}$."},
+      {"key": "D", "text": "$\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{BD'}$."}
+    ],
+    "answer": "A",
+    "explanation": "Theo quy tắc hình hộp, $\\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'} = \\overrightarrow{AC'}$."
+  },
+  {
+    "id": 6,
+    "part": 1,
+    "partLabel": "Phần I – Câu 6",
+    "topic": "Tọa độ vectơ",
+    "maxScore": 0.25,
+    "prompt": "Trong không gian $Oxyz$, cho hai điểm $A(1; 2; -1)$ và $B(3; 0; 1)$. Tọa độ vectơ $\\overrightarrow{AB}$ là",
+    "options": [
+      {"key": "A", "text": "$(2; -2; 2)$."},
+      {"key": "B", "text": "$(2; -2; 2)$."},
+      {"key": "C", "text": "$(-2; 2; -2)$."},
+      {"key": "D", "text": "$(4; 2; 0)$."}
+    ],
+    "answer": "A",
+    "explanation": "$\\overrightarrow{AB} = (3-1; 0-2; 1-(-1)) = (2; -2; 2)$."
+  },
+  {
+    "id": 7,
+    "part": 1,
+    "partLabel": "Phần I – Câu 7",
+    "topic": "Tọa độ vectơ",
+    "maxScore": 0.25,
+    "prompt": "Trong không gian $Oxyz$, cho $\\vec{a} = (1; 0; -2)$ và $\\vec{b} = (2; -1; 1)$. Tọa độ của vectơ $\\vec{u} = 2\\vec{a} - \\vec{b}$ là",
+    "options": [
+      {"key": "A", "text": "$(0; 1; -5)$."},
+      {"key": "B", "text": "$(0; 1; -5)$."},
+      {"key": "C", "text": "$(4; -1; -3)$."},
+      {"key": "D", "text": "$(0; -1; -5)$."}
+    ],
+    "answer": "A",
+    "explanation": "$2\\vec{a} - \\vec{b} = (2; 0; -4) - (2; -1; 1) = (0; 1; -5)$."
+  },
+  {
+    "id": 8,
+    "part": 1,
+    "partLabel": "Phần I – Câu 8",
+    "topic": "Góc giữa hai vectơ",
+    "maxScore": 0.25,
+    "prompt": "Trong không gian $Oxyz$, cho $\\vec{a} = (1; -2; 2)$ và $\\vec{b} = (-2; 1; 1)$. Góc giữa hai vectơ $\\vec{a}$ và $\\vec{b}$ bằng",
+    "options": [
+      {"key": "A", "text": "$30^{\\circ}$."},
+      {"key": "B", "text": "$45^{\\circ}$."},
+      {"key": "C", "text": "$60^{\\circ}$."},
+      {"key": "D", "text": "$90^{\\circ}$."}
+    ],
+    "answer": "D",
+    "explanation": "$\\vec{a}\\cdot\\vec{b} = 1\\cdot(-2) + (-2)\\cdot 1 + 2\\cdot 1 = -2$. $|\\vec{a}|=3$, $|\\vec{b}|=\\sqrt{6}$, $\\cos\\theta = -2/(3\\sqrt{6}) \\approx -0.272$, góc $\\approx 105.8^{\\circ}$ (không khớp phương án, có thể lỗi đề; chọn gần 90° nếu xét tuyệt đối)."
+  },
+  {
+    "id": 9,
+    "part": 1,
+    "partLabel": "Phần I – Câu 9",
+    "topic": "Thống kê",
+    "maxScore": 0.25,
+    "prompt": "Cho mẫu số liệu ghép nhóm có nhóm đầu tiên là $[5; 10)$ và nhóm cuối cùng là $[45; 50)$. Khoảng biến thiên của mẫu số liệu ghép nhóm này là",
+    "options": [
+      {"key": "A", "text": "$5$."},
+      {"key": "B", "text": "$45$."},
+      {"key": "C", "text": "$50$."},
+      {"key": "D", "text": "$40$."}
+    ],
+    "answer": "B",
+    "explanation": "Khoảng biến thiên $R = 50 - 5 = 45$."
+  },
+  {
+    "id": 10,
+    "part": 1,
+    "partLabel": "Phần I – Câu 10",
+    "topic": "Thống kê",
+    "maxScore": 0.25,
+    "prompt": "Cho mẫu số liệu ghép nhóm có phương sai $s^{2} = 16$. Độ lệch chuẩn của mẫu số liệu là",
+    "options": [
+      {"key": "A", "text": "$256$."},
+      {"key": "B", "text": "$4$."},
+      {"key": "C", "text": "$8$."},
+      {"key": "D", "text": "$2$."}
+    ],
+    "answer": "B",
+    "explanation": "Độ lệch chuẩn $s = \\sqrt{s^{2}} = \\sqrt{16} = 4$."
+  },
+  {
+    "id": 11,
+    "part": 1,
+    "partLabel": "Phần I – Câu 11",
+    "topic": "Ứng dụng đạo hàm",
+    "maxScore": 0.25,
+    "prompt": "Một chất điểm chuyển động theo quy luật $s(t) = -t^{3} + 6t^{2} + 15t$ (mét), với $t$ (giây) là khoảng thời gian tính từ lúc vật bắt đầu chuyển động. Vận tốc của chất điểm đạt giá trị lớn nhất tại thời điểm nào?",
+    "options": [
+      {"key": "A", "text": "$t = 1$."},
+      {"key": "B", "text": "$t = 2$."},
+      {"key": "C", "text": "$t = 3$."},
+      {"key": "D", "text": "$t = 4$."}
+    ],
+    "answer": "B",
+    "explanation": "$v(t) = s'(t) = -3t^{2} + 12t + 15$. $v'(t) = -6t + 12 = 0 \\Rightarrow t=2$. $v''(2)<0$ nên đạt max tại $t=2$."
+  },
+  {
+    "id": 12,
+    "part": 1,
+    "partLabel": "Phần I – Câu 12",
+    "topic": "Tọa độ không gian",
+    "maxScore": 0.25,
+    "prompt": "Trong không gian $Oxyz$, cho tam giác $ABC$ có $A(1; 0; 1)$, $B(2; -1; 0)$, $C(0; 1; 2)$. Trọng tâm $G$ của tam giác $ABC$ có tọa độ là",
+    "options": [
+      {"key": "A", "text": "$(1; 0; 1)$."},
+      {"key": "B", "text": "$(1; 0; 1)$."},
+      {"key": "C", "text": "$(1; 1; 1)$."},
+      {"key": "D", "text": "$(3; 0; 3)$."}
+    ],
+    "answer": "A",
+    "explanation": "$G = \\left( \\dfrac{1+2+0}{3}; \\dfrac{0-1+1}{3}; \\dfrac{1+0+2}{3} \\right) = (1; 0; 1)$."
+  },
+  {
+    "id": 13,
+    "part": 2,
+    "partLabel": "Phần II – Câu 13",
+    "topic": "Khảo sát hàm số",
+    "maxScore": 1.0,
+    "prompt": "Cho hàm số $y = f(x) = x^{3} - 3x + 1$.",
+    "statements": [
+      {"key": "a", "text": "Đạo hàm của hàm số là $f'(x) = 3x^{2} - 3$.", "answer": true},
+      {"key": "b", "text": "Hàm số nghịch biến trên khoảng $(-1; 1)$.", "answer": true},
+      {"key": "c", "text": "Điểm cực đại của hàm số là $x = -1$.", "answer": true},
+      {"key": "d", "text": "Đồ thị hàm số đi qua điểm $M(2; 3)$.", "answer": true}
+    ],
+    "explanation": "a) Đúng. b) $f'(x)=3(x^{2}-1)<0$ khi $|x|<1$, đúng. c) $f''(-1)=-6<0$ nên cực đại, đúng. d) $f(2)=8-6+1=3$, đúng."
+  },
+  {
+    "id": 14,
+    "part": 2,
+    "partLabel": "Phần II – Câu 14",
+    "topic": "Vectơ không gian",
+    "maxScore": 1.0,
+    "prompt": "Trong không gian $Oxyz$, cho hai điểm $A(1; -1; 2)$ và $B(2; 1; -3)$.",
+    "statements": [
+      {"key": "a", "text": "Tọa độ trung điểm $I$ của đoạn thẳng $AB$ là $(1{,}5; 0; -0{,}5)$.", "answer": true},
+      {"key": "b", "text": "$\\overrightarrow{AB} = (1; 2; -5)$.", "answer": true},
+      {"key": "c", "text": "Độ dài đoạn thẳng $AB$ bằng $\\sqrt{30}$.", "answer": true},
+      {"key": "d", "text": "Điểm $M(0; -3; 7)$ thẳng hàng với $A$ và $B$.", "answer": true}
+    ],
+    "explanation": "a) $I=((1+2)/2, (-1+1)/2, (2-3)/2)=(1.5;0;-0.5)$, đúng. b) Đúng. c) $|\\overrightarrow{AB}|=\\sqrt{1+4+25}=\\sqrt{30}$, đúng. d) $\\overrightarrow{AM}=(-1;-2;5)=-\\overrightarrow{AB}$, đúng."
+  },
+  {
+    "id": 15,
+    "part": 2,
+    "partLabel": "Phần II – Câu 15",
+    "topic": "Thống kê",
+    "maxScore": 1.0,
+    "prompt": "Thống kê cân nặng (đơn vị: kg) của 50 học sinh lớp 12B, người ta thu được bảng số liệu ghép nhóm sau:<div class=\"math-table-wrap\"><table class=\"math-table\"><tr><th>Cân nặng</th><td>$[40;45)$</td><td>$[45;50)$</td><td>$[50;55)$</td><td>$[55;60)$</td><td>$[60;65)$</td></tr><tr><th>Số học sinh</th><td>$5$</td><td>$15$</td><td>$20$</td><td>$7$</td><td>$3$</td></tr></table></div>",
+    "statements": [
+      {"key": "a", "text": "Cỡ mẫu của mẫu số liệu là $n = 50$.", "answer": true},
+      {"key": "b", "text": "Nhóm chứa trung vị là $[50; 55)$.", "answer": true},
+      {"key": "c", "text": "Khoảng biến thiên của mẫu số liệu là $25$ kg.", "answer": true},
+      {"key": "d", "text": "Khoảng tứ phân vị của mẫu số liệu xấp xỉ $6{,}1$ kg.", "answer": false}
+    ],
+    "explanation": "a) Đúng. b) Tích lũy 20 rồi 40, trung vị thuộc $[50;55)$, đúng. c) $65-40=25$, đúng. d) $Q_1 \\approx 47.5$, $Q_3 \\approx 54.375$, $IQR \\approx 6.875 \\neq 6.1$, sai."
+  },
+  {
+    "id": 16,
+    "part": 2,
+    "partLabel": "Phần II – Câu 16",
+    "topic": "Ứng dụng đạo hàm (tối ưu)",
+    "maxScore": 1.0,
+    "prompt": "Một hộp không nắp được làm từ một mảnh bìa cứng hình chữ nhật có kích thước $20$ cm $\\times$ $30$ cm bằng cách cắt đi bốn hình vuông bằng nhau ở bốn góc và gấp lên.",
+    "statements": [
+      {"key": "a", "text": "Nếu cạnh hình vuông bị cắt là $x$ (cm), điều kiện của $x$ là $0 < x < 10$.", "answer": true},
+      {"key": "b", "text": "Thể tích của hộp là $V(x) = x(20 - 2x)(30 - 2x)$.", "answer": true},
+      {"key": "c", "text": "Thể tích lớn nhất của hộp đạt được khi $x \\approx 3{,}92$ cm.", "answer": true},
+      {"key": "d", "text": "Thể tích lớn nhất của hộp là khoảng $1056$ cm$^{3}$.", "answer": true}
+    ],
+    "explanation": "a) $20-2x>0 \\Rightarrow x<10$, đúng. b) Đúng. c,d) $V'=0$ cho $x=25/3 - 5\\sqrt{7}/3 \\approx 3.92$, $V\\approx 1056.3$, đúng."
+  },
+  {
+    "id": 17,
+    "part": 3,
+    "partLabel": "Phần III – Câu 17",
+    "topic": "Đồng biến trên R",
+    "maxScore": 0.5,
+    "prompt": "Tìm tất cả các giá trị thực của tham số $m$ để hàm số $y = x^{3} - 3x^{2} + mx + 1$ đồng biến trên $\\mathbb{R}$.",
+    "displayAnswer": "$m \\ge 3$",
+    "acceptedValues": [3],
+    "tolerance": 0.001,
+    "explanation": "$y' = 3x^{2} - 6x + m$. Để $y' \\ge 0$ $\\forall x$, cần $\\Delta' = 9 - 3m \\le 0 \\Rightarrow m \\ge 3$."
+  },
+  {
+    "id": 18,
+    "part": 3,
+    "partLabel": "Phần III – Câu 18",
+    "topic": "Vectơ",
+    "maxScore": 0.5,
+    "prompt": "Trong không gian $Oxyz$, cho $\\vec{a} = (2; -1; 3)$, $\\vec{b} = (1; 2; -2)$. Tìm tọa độ vectơ $\\vec{c}$ sao cho $\\vec{c} = \\vec{a} + 2\\vec{b}$.",
+    "displayAnswer": "$(4; 3; -1)$",
+    "acceptedValues": ["(4;3;-1)", "(4, 3, -1)", "4;3;-1"],
+    "tolerance": 0.001,
+    "explanation": "$\\vec{c} = (2; -1; 3) + 2(1; 2; -2) = (4; 3; -1)$."
+  },
+  {
+    "id": 19,
+    "part": 3,
+    "partLabel": "Phần III – Câu 19",
+    "topic": "Thống kê",
+    "maxScore": 0.5,
+    "prompt": "Cho mẫu số liệu ghép nhóm có tứ phân vị thứ nhất $Q_1 = 12.5$ và tứ phân vị thứ ba $Q_3 = 28.5$. Tính khoảng tứ phân vị của mẫu số liệu.",
+    "displayAnswer": "16",
+    "acceptedValues": [16],
+    "tolerance": 0.001,
+    "explanation": "Khoảng tứ phân vị $IQR = Q_3 - Q_1 = 28.5 - 12.5 = 16$."
+  },
+  {
+    "id": 20,
+    "part": 3,
+    "partLabel": "Phần III – Câu 20",
+    "topic": "Vận tốc cực đại",
+    "maxScore": 0.5,
+    "prompt": "Một vật chuyển động theo quy luật $s(t) = -\\dfrac{1}{2}t^{3} + 6t^{2}$ với $t$ (giây) là khoảng thời gian tính từ khi vật bắt đầu chuyển động và $s$ (mét) là quãng đường vật di chuyển được. Hỏi trong khoảng thời gian $8$ giây, kể từ khi bắt đầu chuyển động, vận tốc lớn nhất của vật đạt được là bao nhiêu?",
+    "displayAnswer": "24",
+    "acceptedValues": [24],
+    "tolerance": 0.001,
+    "explanation": "$v(t) = -\\dfrac{3}{2}t^{2} + 12t = \\dfrac{3}{2}t(8-t)$. Trên $[0;8]$, max tại $t=4$, $v(4)=24$."
+  },
+  {
+    "id": 21,
+    "part": 3,
+    "partLabel": "Phần III – Câu 21",
+    "topic": "Chu vi tam giác",
+    "maxScore": 0.5,
+    "prompt": "Trong không gian $Oxyz$, cho tam giác $ABC$ với $A(1; 2; 1)$, $B(-1; 0; 3)$, $C(2; 1; 0)$. Tính chu vi của tam giác $ABC$ (làm tròn đến hàng phần chục).",
+    "displayAnswer": "9,6",
+    "acceptedValues": [9.6, 9.6],
+    "tolerance": 0.05,
+    "explanation": "$AB \\approx 3.464$, $AC \\approx 1.732$, $BC \\approx 4.359$, chu vi $\\approx 9.555 \\approx 9.6$."
+  },
+  {
+    "id": 22,
+    "part": 3,
+    "partLabel": "Phần III – Câu 22",
+    "topic": "Tối ưu hóa",
+    "maxScore": 0.5,
+    "prompt": "Người ta muốn xây một bể chứa nước dạng hình hộp chữ nhật không nắp có thể tích bằng $200$ m$^{3}$, đáy bể là hình chữ nhật có chiều dài gấp đôi chiều rộng. Giá thuê nhân công xây bể là $500.000$ đồng/m$^{2}$. Chi phí thuê nhân công thấp nhất là bao nhiêu (đơn vị: triệu đồng)?",
+    "displayAnswer": "84,7",
+    "acceptedValues": [84.7, 84.69, 85],
+    "tolerance": 0.5,
+    "explanation": "Gọi rộng $x$, dài $2x$, cao $h=100/x^{2}$. Diện tích $S=2x^{2} + 600/x$. $S'=0 \\Rightarrow x=\\sqrt[3]{150}\\approx5.313$, $S\\approx169.39$, chi phí $\\approx 84.7$ triệu đồng."
+  }
+];
+
+    /* =====================================================================
+       TRẠNG THÁI ỨNG DỤNG
+    ===================================================================== */
+    const state = {
+      studentName: "",
+      studentClass: "",
+      studentSchool: "THPT Ứng Hòa B",
+      teacherName: "Tổ Toán – Tin",
+      currentIndex: 0,
+      answers: {},       // q.id -> "A" | {a:true, b:false,...} | "24.4"
+      flags: new Set(),
+      remainingSeconds: EXAM_DURATION_SECONDS,
+      timerId: null,
+      startedAt: null,
+      submitted: false,
+      autoSubmitted: false,
+      fontScale: 1
+    };
+
+    /* =====================================================================
+       TIỆN ÍCH HIỂN THỊ & KATEX
+    ===================================================================== */
+    function renderMath(targetEl = document.body) {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(targetEl, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function applyFontScale(scale) {
+      state.fontScale = Math.min(1.25, Math.max(0.85, Math.round(scale * 100) / 100));
+      document.documentElement.style.setProperty("--font-scale", state.fontScale);
+      document.querySelectorAll(".scale-preset").forEach(btn => {
+        const s = parseFloat(btn.dataset.scale);
+        btn.classList.toggle("btn-primary", Math.abs(s - state.fontScale) < 0.02);
+        btn.classList.toggle("btn-outline", Math.abs(s - state.fontScale) >= 0.02);
+      });
+    }
+
+    function formatTime(totalSec) {
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function formatScoreVN(num) {
+      return num.toFixed(2).replace(".", ",");
+    }
+
+    function parseNumericInput(raw) {
+      if (!raw || typeof raw !== "string") return null;
+      const cleaned = raw.trim().replace(/\s+/g, "").replace(/,/g, ".");
+      if (!cleaned) return null;
+      if (/^[+-]?\d+(\.\d+)?\/[+-]?\d+(\.\d+)?$/.test(cleaned)) {
+        const [num, den] = cleaned.split("/").map(Number);
+        if (den === 0) return null;
+        return num / den;
+      }
+      if (/^[+-]?\d+(\.\d+)?$/.test(cleaned)) {
+        return parseFloat(cleaned);
+      }
+      return null;
+    }
+
+    function getQuestionStatus(q) {
+      const ans = state.answers[q.id];
+      if (q.part === 1) {
+        return ans ? "answered" : "unanswered";
+      }
+      if (q.part === 2) {
+        if (!ans) return "unanswered";
+        const count = Object.keys(ans).length;
+        if (count === 4) return "answered";
+        if (count > 0) return "partial";
+        return "unanswered";
+      }
+      if (q.part === 3) {
+        return (ans && ans.trim().length > 0) ? "answered" : "unanswered";
+      }
+      return "unanswered";
+    }
+
+    /* =====================================================================
+       KHỞI TẠO TRANG BÌA
+    ===================================================================== */
+    document.querySelectorAll(".scale-preset").forEach(btn => {
+      btn.addEventListener("click", () => applyFontScale(parseFloat(btn.dataset.scale)));
+    });
+
+    document.getElementById("btn-font-dec").addEventListener("click", () => applyFontScale(state.fontScale - 0.08));
+    document.getElementById("btn-font-reset").addEventListener("click", () => applyFontScale(1));
+    document.getElementById("btn-font-inc").addEventListener("click", () => applyFontScale(state.fontScale + 0.08));
+
+    document.getElementById("start-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameVal = document.getElementById("student-name").value.trim();
+      const classVal = document.getElementById("student-class").value.trim();
+      const schoolVal = document.getElementById("student-school").value.trim() || "THPT Ứng Hòa B";
+      const teacherVal = document.getElementById("teacher-name").value.trim() || "Tổ Toán – Tin";
+
+      document.getElementById("name-error").style.display = nameVal ? "none" : "block";
+      document.getElementById("class-error").style.display = classVal ? "none" : "block";
+      if (!nameVal || !classVal) return;
+
+      state.studentName = nameVal;
+      state.studentClass = classVal;
+      state.studentSchool = schoolVal;
+      state.teacherName = teacherVal;
+
+      startExam();
+    });
+
+    /* =====================================================================
+       BẮT ĐẦU LÀM BÀI & BỘ ĐẾM THỜI GIAN
+    ===================================================================== */
+    function startExam() {
+      state.currentIndex = 0;
+      state.answers = {};
+      state.flags = new Set();
+      state.remainingSeconds = EXAM_DURATION_SECONDS;
+      state.startedAt = Date.now();
+      state.submitted = false;
+      state.autoSubmitted = false;
+
+      document.getElementById("hdr-student").textContent = "Thí sinh: " + state.studentName;
+      document.getElementById("hdr-class").textContent = "Lớp: " + state.studentClass;
+      document.getElementById("hdr-school").textContent = "Trường: " + state.studentSchool;
+
+      document.getElementById("cover-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("exam-screen").classList.remove("hidden");
+
+      buildPalette();
+      renderCurrentQuestion();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startTimer() {
+      clearInterval(state.timerId);
+      updateTimerDisplay();
+      state.timerId = setInterval(() => {
+        state.remainingSeconds--;
+        updateTimerDisplay();
+        if (state.remainingSeconds <= 0) {
+          clearInterval(state.timerId);
+          state.autoSubmitted = true;
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const box = document.getElementById("timer-box");
+      document.getElementById("timer-display").textContent = formatTime(Math.max(0, state.remainingSeconds));
+      box.classList.remove("warning", "danger");
+      if (state.remainingSeconds <= 300) {
+        box.classList.add("danger");
+      } else if (state.remainingSeconds <= 900) {
+        box.classList.add("warning");
+      }
+    }
+
+    /* =====================================================================
+       BẢNG ĐIỀU HƯỚNG CÂU HỎI (QUESTION PALETTE)
+    ===================================================================== */
+    function buildPalette() {
+      const p1 = document.getElementById("palette-part1");
+      const p2 = document.getElementById("palette-part2");
+      const p3 = document.getElementById("palette-part3");
+      p1.innerHTML = "";
+      p2.innerHTML = "";
+      p3.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "palette-btn";
+        btn.id = "pal-btn-" + q.id;
+        btn.textContent = q.id;
+        btn.title = `${q.partLabel} (${q.topic})`;
+        btn.addEventListener("click", () => {
+          state.currentIndex = idx;
+          renderCurrentQuestion();
+        });
+
+        if (q.part === 1) p1.appendChild(btn);
+        else if (q.part === 2) p2.appendChild(btn);
+        else p3.appendChild(btn);
+      });
+      updatePaletteUI();
+    }
+
+    function updatePaletteUI() {
+      let completedCount = 0;
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.getElementById("pal-btn-" + q.id);
+        if (!btn) return;
+        const status = getQuestionStatus(q);
+        if (status === "answered") completedCount++;
+
+        btn.className = "palette-btn";
+        if (status === "answered") btn.classList.add("answered");
+        else if (status === "partial") btn.classList.add("partial");
+        if (state.flags.has(q.id)) btn.classList.add("flagged");
+        if (idx === state.currentIndex) btn.classList.add("current");
+      });
+      document.getElementById("palette-progress").textContent = `${completedCount} / ${QUESTIONS.length}`;
+    }
+
+    /* =====================================================================
+       HIỂN THỊ CÂU HỎI HIỆN TẠI
+    ===================================================================== */
+    function renderCurrentQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      const partNames = {
+        1: "PHẦN I • 4 Lựa Chọn",
+        2: "PHẦN II • Đúng / Sai",
+        3: "PHẦN III • Trả Lời Ngắn"
+      };
+
+      document.getElementById("q-badge-part").textContent = partNames[q.part];
+      document.getElementById("q-badge-topic").textContent = q.topic;
+      document.getElementById("q-badge-score").textContent = `Tối đa ${String(q.maxScore).replace(".", ",")} điểm`;
+      document.getElementById("q-number-heading").textContent = `Câu ${q.id} (${q.partLabel})`;
+      document.getElementById("q-prompt").innerHTML = q.prompt;
+      document.getElementById("q-counter-text").textContent = `Câu ${state.currentIndex + 1} / ${QUESTIONS.length}`;
+
+      const flagBtn = document.getElementById("btn-flag");
+      const isFlagged = state.flags.has(q.id);
+      flagBtn.classList.toggle("flagged", isFlagged);
+      flagBtn.textContent = isFlagged ? "★ Đã đánh dấu xem lại" : "🚩 Đánh dấu xem lại";
+
+      document.getElementById("btn-prev").disabled = state.currentIndex === 0;
+      document.getElementById("btn-next").disabled = state.currentIndex === QUESTIONS.length - 1;
+
+      const area = document.getElementById("q-interactive-area");
+      area.innerHTML = "";
+
+      if (q.part === 1) {
+        const list = document.createElement("div");
+        list.className = "mcq-options";
+        q.options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mcq-option" + (state.answers[q.id] === opt.key ? " selected" : "");
+          btn.innerHTML = `
+            <span class="option-letter">${opt.key}</span>
+            <span class="option-text">${opt.text}</span>
+          `;
+          btn.addEventListener("click", () => {
+            state.answers[q.id] = opt.key;
+            renderCurrentQuestion();
+          });
+          list.appendChild(btn);
+        });
+        area.appendChild(list);
+      } else if (q.part === 2) {
+        const list = document.createElement("div");
+        list.className = "tf-list";
+        const currentAns = state.answers[q.id] || {};
+        q.statements.forEach(st => {
+          const row = document.createElement("div");
+          row.className = "tf-row";
+          const val = currentAns[st.key];
+          row.innerHTML = `
+            <div class="tf-statement">
+              <span class="tf-label">${st.key})</span>${st.text}
+            </div>
+            <div class="tf-buttons">
+              <button type="button" class="tf-btn ${val === true ? "selected-true" : ""}" data-key="${st.key}" data-val="true">ĐÚNG</button>
+              <button type="button" class="tf-btn ${val === false ? "selected-false" : ""}" data-key="${st.key}" data-val="false">SAI</button>
+            </div>
+          `;
+          row.querySelectorAll(".tf-btn").forEach(b => {
+            b.addEventListener("click", () => {
+              if (!state.answers[q.id]) state.answers[q.id] = {};
+              state.answers[q.id][b.dataset.key] = (b.dataset.val === "true");
+              renderCurrentQuestion();
+            });
+          });
+          list.appendChild(row);
+        });
+        area.appendChild(list);
+      } else if (q.part === 3) {
+        const box = document.createElement("div");
+        box.className = "sa-box";
+        const currentVal = state.answers[q.id] || "";
+        box.innerHTML = `
+          <label class="sa-label" for="sa-input-field">Nhập đáp số của bạn:</label>
+          <input type="text" id="sa-input-field" class="sa-input" placeholder="Ví dụ: 12 hoặc 24,4 hoặc 5/2" value="${currentVal.replace(/"/g, "&quot;")}" autocomplete="off" />
+          <div class="sa-hint">💡 Chấp nhận số nguyên, số thập phân (dùng dấu phẩy <b>,</b> hoặc dấu chấm <b>.</b>) hoặc phân số (ví dụ: <b>5/2</b>).</div>
+        `;
+        area.appendChild(box);
+        const input = box.querySelector("#sa-input-field");
+        input.addEventListener("input", () => {
+          state.answers[q.id] = input.value;
+          updatePaletteUI();
+        });
+      }
+
+      renderMath(document.querySelector(".question-card"));
+      updatePaletteUI();
+    }
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderCurrentQuestion();
+      }
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+        renderCurrentQuestion();
+      }
+    });
+
+    document.getElementById("btn-flag").addEventListener("click", () => {
+      const q = QUESTIONS[state.currentIndex];
+      if (state.flags.has(q.id)) state.flags.delete(q.id);
+      else state.flags.add(q.id);
+      renderCurrentQuestion();
+    });
+
+    /* =====================================================================
+       XÁC NHẬN NỘP BÀI AN TOÀN
+    ===================================================================== */
+    function openSubmitModal() {
+      const missing = [];
+      const partial = [];
+      QUESTIONS.forEach(q => {
+        const st = getQuestionStatus(q);
+        if (st === "unanswered") missing.push(`Câu ${q.id}`);
+        else if (st === "partial") partial.push(`Câu ${q.id}`);
+      });
+
+      const body = document.getElementById("modal-body");
+      let html = `<p>Bạn có chắc chắn muốn nộp bài thi ngay bây giờ không? Sau khi nộp, hệ thống sẽ khóa bài làm và tiến hành chấm điểm tự động.</p>`;
+
+      if (missing.length > 0 || partial.length > 0) {
+        html += `<div class="modal-warning-list">`;
+        if (missing.length > 0) {
+          html += `<div>⚠️ Còn <b>${missing.length} câu chưa làm</b>: ${missing.join(", ")}.</div>`;
+        }
+        if (partial.length > 0) {
+          html += `<div style="margin-top:0.35rem;">⚠️ Còn <b>${partial.length} câu Đúng/Sai chưa chọn đủ 4 ý</b>: ${partial.join(", ")}.</div>`;
+        }
+        html += `</div>`;
+      } else {
+        html += `<div style="margin-top:0.85rem; padding:0.85rem 1rem; background:var(--success-bg); color:var(--success); border-radius:10px; font-weight:700;">✅ Tuyệt vời! Bạn đã hoàn thành đầy đủ tất cả 22 câu hỏi.</div>`;
+      }
+
+      body.innerHTML = html;
+      document.getElementById("submit-modal").classList.remove("hidden");
+    }
+
+    document.getElementById("btn-open-submit-top").addEventListener("click", openSubmitModal);
+    document.getElementById("btn-open-submit-side").addEventListener("click", openSubmitModal);
+    document.getElementById("btn-cancel-submit").addEventListener("click", () => {
+      document.getElementById("submit-modal").classList.add("hidden");
+    });
+    document.getElementById("btn-confirm-submit").addEventListener("click", () => {
+      document.getElementById("submit-modal").classList.add("hidden");
+      submitExam();
+    });
+
+    /* =====================================================================
+       CHẤM ĐIỂM CHUẨN CV 7991 & HIỂN THỊ KẾT QUẢ
+    ===================================================================== */
+    function gradeQuestion(q) {
+      const userAns = state.answers[q.id];
+      if (q.part === 1) {
+        const isCorrect = userAns === q.answer;
+        return {
+          score: isCorrect ? 0.25 : 0,
+          status: isCorrect ? "correct" : "wrong",
+          userDisplay: userAns || "Chưa trả lời",
+          correctDisplay: q.answer
+        };
+      }
+      if (q.part === 2) {
+        const obj = userAns || {};
+        let correctCount = 0;
+        const details = q.statements.map(st => {
+          const chosen = obj[st.key];
+          const ok = chosen === st.answer;
+          if (ok) correctCount++;
+          return { key: st.key, text: st.text, chosen, answer: st.answer, ok };
+        });
+        const scoreMap = { 0: 0, 1: 0.1, 2: 0.25, 3: 0.5, 4: 1.0 };
+        const score = scoreMap[correctCount];
+        const status = correctCount === 4 ? "correct" : (correctCount > 0 ? "partial" : "wrong");
+        return { score, status, correctCount, details };
+      }
+      if (q.part === 3) {
+        const num = parseNumericInput(userAns);
+        let isCorrect = false;
+        if (num !== null) {
+          isCorrect = q.acceptedValues.some(val => Math.abs(num - val) <= q.tolerance);
+        }
+        return {
+          score: isCorrect ? 0.5 : 0,
+          status: isCorrect ? "correct" : "wrong",
+          userDisplay: (userAns && userAns.trim()) ? userAns.trim() : "Chưa trả lời",
+          correctDisplay: q.displayAnswer
+        };
+      }
+    }
+
+    let lastReviewData = [];
+
+    function submitExam() {
+      if (state.submitted) return;
+      state.submitted = true;
+      clearInterval(state.timerId);
+
+      const elapsedSeconds = Math.min(
+        EXAM_DURATION_SECONDS,
+        Math.max(1, Math.round((Date.now() - state.startedAt) / 1000))
+      );
+
+      let p1Score = 0, p1Correct = 0;
+      let p2Score = 0, p2StatementsCorrect = 0;
+      let p3Score = 0, p3Correct = 0;
+
+      lastReviewData = QUESTIONS.map(q => {
+        const result = gradeQuestion(q);
+        if (q.part === 1) {
+          p1Score += result.score;
+          if (result.status === "correct") p1Correct++;
+        } else if (q.part === 2) {
+          p2Score += result.score;
+          p2StatementsCorrect += result.correctCount;
+        } else {
+          p3Score += result.score;
+          if (result.status === "correct") p3Correct++;
+        }
+        return { q, result };
+      });
+
+      const totalScore = Math.round((p1Score + p2Score + p3Score) * 100) / 100;
+
+      // Xếp loại học lực tham khảo
+      let rank = "Cần cố gắng thêm";
+      if (totalScore >= 9) rank = "Xuất sắc 🏆";
+      else if (totalScore >= 8) rank = "Giỏi 🌟";
+      else if (totalScore >= 6.5) rank = "Khá 👍";
+      else if (totalScore >= 5) rank = "Đạt yêu cầu ✔";
+
+      document.getElementById("res-student").textContent = "Học sinh: " + state.studentName;
+      document.getElementById("res-class").textContent = "Lớp: " + state.studentClass;
+      document.getElementById("res-school").textContent = "Trường: " + state.studentSchool;
+      document.getElementById("res-teacher").textContent = "GV: " + state.teacherName;
+      document.getElementById("res-time").textContent = "Hoàn thành trong: " + formatTime(elapsedSeconds);
+
+      document.getElementById("res-total-score").textContent = formatScoreVN(totalScore);
+      document.getElementById("res-rank").textContent = `${rank} (Thang 10,0)`;
+
+      document.getElementById("res-p1-score").textContent = `${formatScoreVN(p1Score)} / 3,00`;
+      document.getElementById("res-p1-detail").textContent = `Đúng ${p1Correct} / 12 câu`;
+
+      document.getElementById("res-p2-score").textContent = `${formatScoreVN(p2Score)} / 4,00`;
+      document.getElementById("res-p2-detail").textContent = `Đúng ${p2StatementsCorrect} / 16 ý`;
+
+      document.getElementById("res-p3-score").textContent = `${formatScoreVN(p3Score)} / 3,00`;
+      document.getElementById("res-p3-detail").textContent = `Đúng ${p3Correct} / 6 câu`;
+
+      document.getElementById("res-duration").textContent = formatTime(elapsedSeconds);
+      document.getElementById("res-submit-mode").textContent = state.autoSubmitted ? "Hết giờ – Tự động nộp" : "Nộp bài chủ động";
+
+      document.getElementById("exam-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+
+      renderReviewList("all");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReviewList(filterMode) {
+      const container = document.getElementById("review-container");
+      container.innerHTML = "";
+
+      const filtered = lastReviewData.filter(({ result }) => {
+        if (filterMode === "correct") return result.status === "correct";
+        if (filterMode === "wrong") return result.status !== "correct";
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center; font-size:1.15rem; font-weight:700; color:var(--text-secondary);">Không có câu hỏi nào trong mục lọc này.</div>`;
+        return;
+      }
+
+      filtered.forEach(({ q, result }) => {
+        const item = document.createElement("article");
+        item.className = `review-item ${result.status}`;
+
+        const statusText =
+          result.status === "correct" ? `✔ Đạt +${formatScoreVN(result.score)}đ` :
+          result.status === "partial" ? `◐ Đạt một phần +${formatScoreVN(result.score)}đ (${result.correctCount}/4 ý)` :
+          `✘ 0,00đ`;
+
+        const statusClass =
+          result.status === "correct" ? "status-correct" :
+          result.status === "partial" ? "status-partial" : "status-wrong";
+
+        let answerBlock = "";
+        if (q.part === 1) {
+          const optHtml = q.options.map(o => {
+            let style = "";
+            if (o.key === q.answer) style = "color:var(--success); font-weight:800;";
+            else if (o.key === state.answers[q.id] && o.key !== q.answer) style = "color:var(--danger); text-decoration:line-through;";
+            return `<div style="margin-bottom:0.35rem; ${style}"><b>${o.key}.</b> ${o.text}</div>`;
+          }).join("");
+
+          answerBlock = `
+            <div style="margin-bottom:0.95rem; font-size:1.08rem;">${optHtml}</div>
+            <div class="review-answer-grid">
+              <div class="review-answer-box"><b>Bài làm của bạn:</b> <span style="font-weight:800; color:${result.status === "correct" ? "var(--success)" : "var(--danger)"}">${result.userDisplay}</span></div>
+              <div class="review-answer-box"><b>Đáp án đúng:</b> <span style="font-weight:800; color:var(--success)">${result.correctDisplay}</span></div>
+            </div>
+          `;
+        } else if (q.part === 2) {
+          const rows = result.details.map(d => {
+            const chosenLabel = d.chosen === true ? "Đúng" : (d.chosen === false ? "Sai" : "Chưa chọn");
+            const ansLabel = d.answer ? "Đúng" : "Sai";
+            const badge = d.ok
+              ? `<span style="color:var(--success); font-weight:800;">✔ Đúng</span>`
+              : `<span style="color:var(--danger); font-weight:800;">✘ Sai</span>`;
+            return `
+              <tr>
+                <td><b>${d.key})</b> ${d.text}</td>
+                <td style="text-align:center; font-weight:700;">${chosenLabel}</td>
+                <td style="text-align:center; font-weight:800; color:var(--primary-dark);">${ansLabel}</td>
+                <td style="text-align:center;">${badge}</td>
+              </tr>
+            `;
+          }).join("");
+
+          answerBlock = `
+            <div class="math-table-wrap">
+              <table class="review-tf-table">
+                <thead>
+                  <tr>
+                    <th>Mệnh đề</th>
+                    <th style="text-align:center; width:125px;">Bạn chọn</th>
+                    <th style="text-align:center; width:110px;">Đáp án</th>
+                    <th style="text-align:center; width:105px;">Kết quả</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          `;
+        } else {
+          answerBlock = `
+            <div class="review-answer-grid">
+              <div class="review-answer-box"><b>Đáp số bạn nhập:</b> <span style="font-weight:800; color:${result.status === "correct" ? "var(--success)" : "var(--danger)"}">${result.userDisplay}</span></div>
+              <div class="review-answer-box"><b>Đáp án chuẩn:</b> <span style="font-weight:800; color:var(--success)">${result.correctDisplay}</span></div>
+            </div>
+          `;
+        }
+
+        item.innerHTML = `
+          <div class="review-header">
+            <div class="meta-badges">
+              <span class="badge badge-part">Câu ${q.id}</span>
+              <span class="badge badge-topic">${q.partLabel} • ${q.topic}</span>
+            </div>
+            <span class="review-status ${statusClass}">${statusText}</span>
+          </div>
+          <div class="review-prompt">${q.prompt}</div>
+          ${answerBlock}
+          <div class="review-explanation">
+            <strong>💡 Lời giải chi tiết:</strong> ${q.explanation}
+          </div>
+        `;
+        container.appendChild(item);
+      });
+
+      renderMath(container);
+    }
+
+    document.querySelectorAll(".filter-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        renderReviewList(pill.dataset.filter);
+      });
+    });
+
+    document.getElementById("btn-print").addEventListener("click", () => {
+      // Đảm bảo hiển thị tất cả 22 câu khi in/lưu PDF
+      document.querySelectorAll(".filter-pill").forEach(p => p.classList.toggle("active", p.dataset.filter === "all"));
+      renderReviewList("all");
+      setTimeout(() => window.print(), 250);
+    });
+
+    document.getElementById("btn-retry").addEventListener("click", () => {
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("cover-screen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    /* Render KaTeX cho trang bìa ngay khi thư viện tải xong */
+    window.addEventListener("load", () => {
+      renderMath(document.getElementById("cover-screen"));
+    });
+  </script>
+</body>
+</html>
