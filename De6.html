@@ -601,7 +601,7 @@
 
     // ==================== GỬI KẾT QUẢ LÊN GOOGLE SHEET ====================
     // DÁN URL ỨNG DỤNG WEB CỦA BẠN VÀO ĐÂY
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw-N_xp1MrmaRywOs1B9jkULWIbnwyNW2y3XN5RgmiCImZ6IkyfqTpwkI_m57TKlVl5/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKAHpVGj7hjkJ25ZW5wylxj_e_X0hFx7BQbOaUTGdksaPNGBwaX6k4E3-d8ebmDfc/exec";
 
     async function sendResultToGoogleSheet() {
       let fileName = window.location.pathname.split('/').pop().replace('.html', '') || "de_so_6";
@@ -630,7 +630,7 @@
     }
 
     document.getElementById("btn-save-score").addEventListener("click", async function() {
-      if (APPS_SCRIPT_URL === "DÁN_LINK_APPS_SCRIPT_CỦA_BẠN_VÀO_ĐÂY") {
+      if (APPS_SCRIPT_URL === "https://script.google.com/macros/s/AKfycbw-N_xp1MrmaRywOs1B9jkULWIbnwyNW2y3XN5RgmiCImZ6IkyfqTpwkI_m57TKlVl5/exec") {
         alert("Lỗi: Bạn chưa dán link Google Apps Script vào code HTML. Hãy làm theo hướng dẫn Bước 4.");
         return;
       }
